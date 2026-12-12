@@ -1,0 +1,1368 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Poliglotta</title>
+<meta name="claude:search" content="App offline per imparare inglese, francese e tedesco partendo dall'italiano, dal livello A1 al C2. Si sceglie la lingua, si segue un percorso di unità con parole e frasi e ci si esercita con schede, quiz, ascolto, dettato, scrittura e frasi da riordinare, ascoltando la pronuncia con le voci del dispositivo. Fascia colorata per ogni lingua, percorso a livelli con barre di avanzamento, ripasso a intervalli e grammatica essenziale. Simile a un corso di lingue tipo Duolingo o a flashcard tipo Anki.">
+<meta name="theme-color" content="#c8102e">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Poliglotta">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23141418'/%3E%3Crect x='10' y='14' width='14' height='36' rx='4' fill='%23c8102e'/%3E%3Crect x='25' y='14' width='14' height='36' rx='4' fill='%231f47d6'/%3E%3Crect x='40' y='14' width='14' height='36' rx='4' fill='%23f4c300'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Sora:wght@600;700&display=swap" media="print" onload="this.media='all'">
+<style>
+:root{--bg:#fff;--ink:#17171c;--mut:#5c5c66;--card:#fff;--line:#e2e2e7;--soft:#f1f1f4;--ok:#11763b;--okb:#e1f4e8;--no:#bd1f2b;--nob:#fde8e9;--nr:#8a5200;--nrb:#fff1d6;--sh:0 1px 2px rgba(0,0,0,.05),0 10px 30px rgba(0,0,0,.07);color-scheme:light}
+:root[data-theme=dark]{--bg:#111114;--ink:#f0f0f3;--mut:#a4a4ae;--card:#1b1b20;--line:#2e2e36;--soft:#24242b;--ok:#5ad78b;--okb:#0f2c1b;--no:#ff7b7b;--nob:#371416;--nr:#fbbf24;--nrb:#33260b;--sh:none;color-scheme:dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#111114;--ink:#f0f0f3;--mut:#a4a4ae;--card:#1b1b20;--line:#2e2e36;--soft:#24242b;--ok:#5ad78b;--okb:#0f2c1b;--no:#ff7b7b;--nob:#371416;--nr:#fbbf24;--nrb:#33260b;--sh:none;color-scheme:dark}}
+body.en{--c:#c8102e;--on:#fff;--tint:rgba(255,255,255,.18);--cal:#c8102e;--cad:#ff6b7f}
+body.fr{--c:#1f47d6;--on:#fff;--tint:rgba(255,255,255,.18);--cal:#1f47d6;--cad:#8aa4ff}
+body.de{--c:#f4c300;--on:#141414;--tint:rgba(0,0,0,.11);--cal:#b00010;--cad:#f4c300}
+body{--ca:var(--cal)}
+:root[data-theme=dark] body{--ca:var(--cad)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) body{--ca:var(--cad)}}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,.logo,.prompt,.big{font-family:Sora,Figtree,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:-.01em}
+h1{font-size:clamp(32px,4.6vw,48px);line-height:1.05;margin:0 0 12px}
+h2{font-size:22px;line-height:1.2;margin:32px 0 14px}
+h3{font-size:17px;margin:26px 0 6px;color:var(--mut);font-family:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+button:disabled{cursor:default;opacity:.45}
+:focus-visible{outline:3px solid var(--ca);outline-offset:2px}
+.band :focus-visible{outline-color:currentColor}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(16px,4vw,env(safe-area-inset-left));padding-right:max(16px,4vw,env(safe-area-inset-right))}
+.band{background:var(--c);color:var(--on)}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding-top:max(12px,env(safe-area-inset-top));padding-bottom:6px}
+.logo{appearance:none;border:0;background:none;padding:0;display:flex;align-items:center;gap:10px;font-size:22px;font-weight:700;margin-right:auto;min-height:44px}
+.logo svg{width:30px;height:30px}
+.langs{display:flex;gap:6px;flex-wrap:wrap}
+.lt{appearance:none;border:0;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:6px 14px 6px 8px;border-radius:999px;background:var(--tint);color:var(--on);font-weight:600;font-size:15px}
+.lt svg{width:27px;height:18px;border-radius:4px;flex:none;box-shadow:0 0 0 1.5px rgba(0,0,0,.18)}
+.lt[aria-pressed=true]{background:var(--on);color:var(--c)}
+.stats{display:flex;gap:14px;font-weight:600;font-size:14px;opacity:.95;flex-wrap:wrap}
+.tabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{appearance:none;border:0;background:none;color:inherit;opacity:.8;font-weight:600;font-size:15px;padding:12px 12px 10px;border-bottom:3px solid transparent;white-space:nowrap;min-height:46px;flex:none}
+.tab:first-child{padding-left:0}
+.tab[aria-current=page]{opacity:1;border-bottom-color:currentColor}
+.badge[hidden]{display:none}
+.badge{display:inline-block;min-width:22px;padding:1px 7px;border-radius:99px;background:var(--on);color:var(--c);font-size:12px;margin-left:4px;text-align:center}
+body.focus .tabs,body.focus .langs{display:none}
+main>.band{margin-top:-1px}
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center;padding-top:clamp(18px,3vw,36px);padding-bottom:clamp(32px,5vw,64px)}
+@media(max-width:780px){.hero{grid-template-columns:minmax(0,1fr)}}
+.hero h1{font-size:clamp(34px,5.4vw,52px)}
+.kick{margin:0 0 8px;font-weight:600;font-size:16px;opacity:.9}
+.sub{margin:0 0 16px;font-size:17px;opacity:.92;max-width:52ch}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.acts.c{justify-content:center}
+.btn{appearance:none;border:0;min-height:48px;padding:0 22px;border-radius:12px;font-weight:700;font-size:16px;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+.btn.inv{background:var(--on);color:var(--c)}
+.btn.ghost{background:var(--tint);color:inherit}
+.btn.ghost:hover{box-shadow:inset 0 0 0 2px currentColor}
+.btn.pri{background:var(--c);color:var(--on)}
+.btn.sec{background:var(--soft);color:var(--ink)}
+.btn.danger{background:var(--nob);color:var(--no)}
+.btn.link{background:none;color:var(--mut);text-decoration:underline;padding:0 8px}
+.btn.wide{flex:1 1 220px}
+.bar{display:block;height:8px;border-radius:99px;background:var(--soft);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ca);border-radius:inherit;transition:width .3s}
+.bar.on{background:var(--tint)}.bar.on i{background:var(--on)}
+.goal{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;margin-top:22px;font-size:14px;font-weight:600;max-width:460px}
+.wotd{background:var(--card);color:var(--ink);border-radius:22px;padding:clamp(20px,3vw,34px);box-shadow:0 24px 50px rgba(0,0,0,.2)}
+.lab{margin:0;color:var(--mut);font-weight:600;font-size:14px}
+.big{font-size:clamp(34px,5vw,56px);line-height:1.05;font-weight:700;margin:10px 0 8px;overflow-wrap:anywhere;color:var(--ca)}
+.itx{margin:0;font-size:18px;color:var(--mut)}
+.spkrow{display:flex;gap:8px;margin-top:16px;align-items:center;flex-wrap:wrap}
+.spkrow.c{justify-content:center}
+.vw{margin:14px 0 0;font-size:14px;color:var(--nr)}
+.vw:empty{display:none}
+.vw button{appearance:none;border:0;background:none;color:inherit;text-decoration:underline;padding:0;font-weight:600}
+.spk{appearance:none;border:0;width:44px;height:44px;border-radius:50%;background:var(--soft);color:var(--ink);display:inline-grid;place-items:center;flex:none}
+.spk:hover{background:var(--line)}
+.spk.slow{width:auto;padding:0 13px;border-radius:22px;font-size:13px;font-weight:700}
+.sec{padding-top:clamp(24px,4vw,44px);padding-bottom:clamp(40px,6vw,72px)}
+.sec>h2:first-child{margin-top:0}
+.narrow{max-width:860px}
+.lead{font-size:17px;max-width:62ch;color:var(--mut);margin:0 0 8px}
+.lead b{color:var(--ink)}
+.m{color:var(--mut);font-size:14px}
+.lvl{margin-bottom:30px}
+.lvh{display:flex;align-items:baseline;gap:12px;margin-bottom:12px;flex-wrap:wrap}
+.lvh b{font:700 30px/1 Sora,system-ui,sans-serif;color:var(--ca)}
+.lvh span{font-weight:700;font-size:18px}
+.lvh em{font-style:normal;color:var(--mut);font-size:14px;margin-left:auto}
+.units{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:12px}
+.uc{appearance:none;text-align:left;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:16px;padding:16px;display:grid;gap:7px;align-content:start}
+.uc:hover{border-color:var(--ca)}
+.uc.cur{border-color:var(--ca);box-shadow:inset 0 0 0 1px var(--ca)}
+.uc .t{font-weight:700;font-size:17px;line-height:1.25}
+.uc .m{font-size:13px}
+.back{appearance:none;border:0;background:none;color:var(--mut);font-weight:600;padding:0;min-height:44px;margin-bottom:6px}
+.uhead{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:flex-end;justify-content:space-between;margin-bottom:20px}
+.lvtag{margin:0 0 6px;font-weight:700;color:var(--ca)}
+.upct{min-width:200px;flex:0 1 280px}
+.upct b{font:700 28px/1 Sora,system-ui,sans-serif;display:block;margin-bottom:8px}
+.modes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,160px),1fr));gap:10px}
+.mode{appearance:none;text-align:left;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:16px;padding:14px 16px;display:grid;gap:3px;min-height:76px;align-content:start}
+.mode b{font-size:17px}
+.mode span{font-size:13px;color:var(--mut);line-height:1.35}
+.mode:hover:not(:disabled){border-color:var(--ca)}
+.mode.pri{background:var(--c);color:var(--on);border-color:var(--c)}
+.mode.pri span{color:inherit;opacity:.85}
+.listhead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-top:36px}
+.listhead h2{margin:0}
+.pa{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.chk{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-weight:500}
+.chk input{width:20px;height:20px;accent-color:var(--ca)}
+.list{border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;align-items:center;padding:11px 8px;border-bottom:1px solid var(--line);border-radius:10px;transition:background .2s}
+.row.playing{background:var(--soft)}
+.tg{font-weight:600;font-size:17px;line-height:1.35}
+.it{color:var(--mut);font-size:15px;line-height:1.35}
+.ra{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.dots{display:inline-flex;gap:3px;margin-right:4px}
+.dots i{width:7px;height:7px;border-radius:50%;background:var(--line)}
+.dots i.f{background:var(--ca)}
+.tagb{appearance:none;border:0;background:var(--soft);color:var(--mut);border-radius:8px;padding:4px 8px;font-size:13px;font-weight:600;min-height:32px}
+.unav{display:flex;justify-content:space-between;gap:10px;margin-top:28px;flex-wrap:wrap}
+.lesson{max-width:740px;margin:0 auto;padding:12px max(16px,env(safe-area-inset-left)) 40px}
+.lbar{display:flex;align-items:center;gap:12px;margin:6px 0 26px}
+.lbar .bar{flex:1;height:12px}
+.cnt{font-size:14px;color:var(--mut);font-weight:600;font-variant-numeric:tabular-nums}
+.x{appearance:none;border:0;background:var(--soft);width:44px;height:44px;border-radius:50%;display:grid;place-items:center;flex:none}
+.q{margin:0 0 12px;font-weight:700;color:var(--mut);font-size:16px}
+.prompt{font-size:clamp(26px,4.6vw,40px);line-height:1.15;font-weight:700;margin:0 0 6px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;overflow-wrap:anywhere}
+.prompt.sm{font-size:clamp(22px,3.6vw,30px)}
+.intro{background:var(--card);border:1.5px solid var(--line);border-radius:22px;padding:clamp(22px,4vw,40px);box-shadow:var(--sh)}
+.intro .prompt{color:var(--ca)}
+.opts{display:grid;gap:10px;margin-top:22px}
+.opt{appearance:none;text-align:left;font-weight:500;font-size:17px;line-height:1.35;padding:12px 16px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);min-height:56px;display:flex;gap:14px;align-items:center}
+.opt:hover:not(:disabled){border-color:var(--ca)}
+.opt:disabled{opacity:1}
+.opt kbd{font:600 13px/1 inherit;color:var(--mut);border:1.5px solid var(--line);border-radius:7px;min-width:26px;height:26px;display:grid;place-items:center;flex:none}
+.opt.ok{border-color:var(--ok);background:var(--okb)}
+.opt.no{border-color:var(--no);background:var(--nob)}
+.play{display:flex;align-items:center;gap:14px;margin:8px 0 4px}
+.bigp{appearance:none;border:0;width:92px;height:92px;border-radius:50%;background:var(--c);color:var(--on);display:grid;place-items:center;box-shadow:0 10px 24px rgba(0,0,0,.18)}
+.ans{width:100%;font-size:20px;line-height:1.3;padding:14px 16px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);margin-top:20px}
+.ans:focus{outline:none;border-color:var(--ca)}
+.ans:disabled{opacity:.8}
+.chars{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chars button{appearance:none;min-width:44px;height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);font-size:18px}
+.slot{min-height:70px;border-bottom:2px solid var(--line);display:flex;flex-wrap:wrap;gap:8px;padding:12px 0;margin-top:16px;align-content:flex-start}
+.ph{color:var(--mut);font-size:15px;align-self:center}
+.bank{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.tok{appearance:none;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:9px 14px;font-weight:600;font-size:17px;min-height:46px;box-shadow:0 3px 0 var(--line)}
+.tok.used{visibility:hidden}
+.fb{position:sticky;bottom:0;margin-top:26px;padding:16px 0 max(16px,env(safe-area-inset-bottom));background:var(--bg);display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.fb.ok,.fb.no,.fb.near{padding:18px;border-radius:18px 18px 0 0;display:grid;gap:12px}
+.fb.ok{background:var(--okb)}.fb.no{background:var(--nob)}.fb.near{background:var(--nrb)}
+.fbt b{font-size:20px;display:block}
+.fb.ok .fbt{color:var(--ok)}.fb.no .fbt{color:var(--no)}.fb.near .fbt{color:var(--nr)}
+.fbt span{font-weight:600}
+.fba{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center}
+.fb .spk{background:var(--card)}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 18px}
+.seg button{appearance:none;border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:8px 16px;min-height:44px;font-weight:600}
+.seg button[aria-pressed=true]{background:var(--c);color:var(--on);border-color:var(--c)}
+.fc{min-height:280px;border-radius:24px;background:var(--card);border:1.5px solid var(--line);box-shadow:var(--sh);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:28px;cursor:pointer;gap:10px}
+.fc .prompt{justify-content:center;color:var(--ca)}
+.fc.flip .itx{font-size:20px}
+.hint{color:var(--mut);font-size:14px;margin:8px 0 0}
+.end h1{margin-top:12px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px;margin:18px 0 24px}
+.kpis div{background:var(--soft);border-radius:16px;padding:16px}
+.kpis b{display:block;font:700 32px/1.1 Sora,system-ui,sans-serif;color:var(--ca)}
+.kpis span{font-size:14px;color:var(--mut)}
+.res{font-size:13px;font-weight:700;padding:4px 10px;border-radius:99px}
+.res.ok{background:var(--okb);color:var(--ok)}.res.no{background:var(--nob);color:var(--no)}.res.near{background:var(--nrb);color:var(--nr)}.res.new{background:var(--soft);color:var(--mut)}
+.mem{display:grid;gap:8px}
+.mr{display:grid;grid-template-columns:9.5em minmax(0,1fr) 3em;gap:12px;align-items:center;font-size:15px}
+.mr b{text-align:right;font-variant-numeric:tabular-nums}
+.mr .bar{height:12px}
+.gn{border-top:2px solid var(--line);padding-top:6px;margin-top:22px}
+.gn h2{margin-top:14px;color:var(--ca)}
+.gn p{max-width:66ch}
+.field{display:grid;gap:6px;margin:16px 0}
+.field label{font-weight:600}
+.fr{display:flex;gap:8px;flex-wrap:wrap}
+select{min-height:46px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);padding:0 12px;font-size:16px;flex:1 1 260px;max-width:100%}
+input[type=range]{width:100%;max-width:420px;accent-color:var(--ca);min-height:44px}
+textarea{width:100%;min-height:140px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);padding:12px;font:13px/1.4 ui-monospace,Menlo,Consolas,monospace}
+.help{margin:18px 0;background:var(--soft);border-radius:14px;padding:4px 16px}
+.help summary{font-weight:700;min-height:44px;display:flex;align-items:center;cursor:pointer}
+.help li{margin:6px 0}
+#toast{position:fixed;left:50%;bottom:max(20px,env(safe-area-inset-bottom));transform:translate(-50%,30px);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;font-weight:600;font-size:15px;opacity:0;pointer-events:none;transition:.25s;max-width:calc(100% - 32px);z-index:9}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+@media(max-width:600px){.stats{width:100%;order:3;font-size:13px}.row{padding:10px 2px}.tg{font-size:16px}.dots{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body class="en">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="f-en" viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice"><clipPath id="ukc"><path d="M30,15h30v15zv15h-30zh-30v-15zv-15h30z"/></clipPath><path d="M0,0v30h60v-30z" fill="#012169"/><path d="M0,0L60,30M60,0L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0L60,30M60,0L0,30" clip-path="url(#ukc)" stroke="#C8102E" stroke-width="4"/><path d="M30,0v30M0,15h60" stroke="#fff" stroke-width="10"/><path d="M30,0v30M0,15h60" stroke="#C8102E" stroke-width="6"/></symbol>
+<symbol id="f-fr" viewBox="0 0 3 2"><path fill="#002654" d="M0 0h1v2H0z"/><path fill="#fff" d="M1 0h1v2H1z"/><path fill="#ED2939" d="M2 0h1v2H2z"/></symbol>
+<symbol id="f-de" viewBox="0 0 5 3"><path fill="#000" d="M0 0h5v1H0z"/><path fill="#D00" d="M0 1h5v1H0z"/><path fill="#FFCE00" d="M0 2h5v1H0z"/></symbol>
+</defs></svg>
+<header class="band">
+ <div class="wrap top">
+  <button class="logo" data-a="nav" data-v="home" aria-label="Poliglotta, torna al percorso"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 6a4 4 0 0 1 4-4h12a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4h-7l-6 5v-5H8a4 4 0 0 1-4-4z" fill="currentColor"/><path d="M14 20h6l6 5v-5h1a3 3 0 0 0 3-3v-6a3 3 0 0 0-3-3h-1v6a6 6 0 0 1-6 6z" fill="currentColor" opacity=".55"/></svg>Poliglotta</button>
+  <div class="langs" role="group" aria-label="Lingua da studiare">
+   <button class="lt" data-a="lang" data-l="en" aria-pressed="true"><svg aria-hidden="true"><use href="#f-en"/></svg>Inglese</button>
+   <button class="lt" data-a="lang" data-l="fr" aria-pressed="false"><svg aria-hidden="true"><use href="#f-fr"/></svg>Francese</button>
+   <button class="lt" data-a="lang" data-l="de" aria-pressed="false"><svg aria-hidden="true"><use href="#f-de"/></svg>Tedesco</button>
+  </div>
+  <div class="stats"><span id="s-st">0 giorni di fila</span><span id="s-xp">0 XP</span></div>
+ </div>
+ <nav class="wrap tabs" aria-label="Sezioni">
+  <button class="tab" data-a="nav" data-v="home" aria-current="page">Percorso</button>
+  <button class="tab" data-a="nav" data-v="review">Ripasso<span class="badge" id="s-due" hidden></span></button>
+  <button class="tab" data-a="nav" data-v="dict">Dizionario</button>
+  <button class="tab" data-a="nav" data-v="gram">Grammatica</button>
+  <button class="tab" data-a="nav" data-v="set">Impostazioni</button>
+ </nav>
+</header>
+<main id="main"><p class="wrap sec">Caricamento…</p></main>
+<div id="toast" role="status" aria-live="polite"></div>
+<noscript><p class="wrap">Per usare Poliglotta attiva JavaScript nel browser.</p></noscript>
+<script>
+const U=[
+{l:'A1',t:'Saluti e presentazioni',w:`
+ciao|hello/hi|salut/bonjour|hallo
+buongiorno|good morning|bonjour|guten Morgen
+buonasera|good evening|bonsoir|guten Abend
+buonanotte|good night|bonne nuit|gute Nacht
+arrivederci|goodbye|au revoir|auf Wiedersehen
+grazie|thank you/thanks|merci|danke
+prego|you're welcome|de rien/je vous en prie|bitte/gern geschehen
+per favore|please|s'il vous plaît/s'il te plaît|bitte
+sì|yes|oui|ja
+no|no|non|nein
+scusa|sorry/excuse me|pardon/excuse-moi|Entschuldigung
+il nome|name|le nom|der Name
+l'amico|friend|l'ami (m)|der Freund
+signore|Mr/sir|monsieur|Herr
+signora|Mrs/madam|madame|Frau`,p:`
+Come ti chiami?|What's your name?|Comment tu t'appelles ?|Wie heißt du?
+Mi chiamo Marco.|My name is Marco.|Je m'appelle Marco.|Ich heiße Marco.
+Piacere di conoscerti.|Nice to meet you.|Ravi de te rencontrer.|Freut mich, dich kennenzulernen.
+Come stai?|How are you?|Comment ça va ?|Wie geht es dir?
+Sto bene, grazie.|I'm fine, thanks.|Je vais bien, merci.|Mir geht es gut, danke.
+Di dove sei?|Where are you from?|D'où viens-tu ?|Woher kommst du?
+Sono italiano.|I'm Italian.|Je suis italien.|Ich bin Italiener.
+Parli italiano?|Do you speak Italian?|Tu parles italien ?|Sprichst du Italienisch?
+Non capisco.|I don't understand.|Je ne comprends pas.|Ich verstehe nicht.
+Puoi ripetere, per favore?|Can you repeat that, please?|Tu peux répéter, s'il te plaît ?|Kannst du das bitte wiederholen?
+A presto!|See you soon!|À bientôt !|Bis bald!`},
+
+{l:'A1',t:'Numeri, giorni e ore',w:`
+uno|one|un|eins
+due|two|deux|zwei
+tre|three|trois|drei
+quattro|four|quatre|vier
+cinque|five|cinq|fünf
+sei|six|six|sechs
+sette|seven|sept|sieben
+otto|eight|huit|acht
+nove|nine|neuf|neun
+dieci|ten|dix|zehn
+venti|twenty|vingt|zwanzig
+cento|a hundred/one hundred|cent|hundert
+lunedì|Monday|lundi|Montag
+martedì|Tuesday|mardi|Dienstag
+mercoledì|Wednesday|mercredi|Mittwoch
+giovedì|Thursday|jeudi|Donnerstag
+venerdì|Friday|vendredi|Freitag
+sabato|Saturday|samedi|Samstag
+domenica|Sunday|dimanche|Sonntag
+oggi|today|aujourd'hui|heute
+domani|tomorrow|demain|morgen
+ieri|yesterday|hier|gestern`,p:`
+Che ore sono?|What time is it?|Quelle heure est-il ?|Wie spät ist es?
+Sono le tre.|It's three o'clock.|Il est trois heures.|Es ist drei Uhr.
+Quanti anni hai?|How old are you?|Quel âge as-tu ?|Wie alt bist du?
+Ho venticinque anni.|I'm twenty-five years old.|J'ai vingt-cinq ans.|Ich bin fünfundzwanzig Jahre alt.
+Che giorno è oggi?|What day is it today?|Quel jour sommes-nous aujourd'hui ?|Welcher Tag ist heute?
+Oggi è lunedì.|Today is Monday.|Aujourd'hui, c'est lundi.|Heute ist Montag.
+Quanto costa?|How much is it?|Combien ça coûte ?|Wie viel kostet das?
+Ci vediamo venerdì.|See you on Friday.|On se voit vendredi.|Wir sehen uns am Freitag.`},
+
+{l:'A1',t:'Famiglia e persone',w:`
+la famiglia|family|la famille|die Familie
+la madre|mother|la mère|die Mutter
+il padre|father|le père|der Vater
+il fratello|brother|le frère|der Bruder
+la sorella|sister|la sœur|die Schwester
+il figlio|son|le fils|der Sohn
+la figlia|daughter|la fille|die Tochter
+il marito|husband|le mari|der Ehemann/der Mann
+la moglie|wife|l'épouse (f)/la femme|die Ehefrau/die Frau
+il nonno|grandfather|le grand-père|der Großvater/der Opa
+la nonna|grandmother|la grand-mère|die Großmutter/die Oma
+il bambino|child|l'enfant (m)|das Kind
+l'uomo|man|l'homme (m)|der Mann
+la donna|woman|la femme|die Frau`,p:`
+Ho un fratello e una sorella.|I have a brother and a sister.|J'ai un frère et une sœur.|Ich habe einen Bruder und eine Schwester.
+Questa è mia madre.|This is my mother.|Voici ma mère.|Das ist meine Mutter.
+Sei sposato?|Are you married?|Tu es marié ?|Bist du verheiratet?
+Non ho figli.|I don't have any children.|Je n'ai pas d'enfants.|Ich habe keine Kinder.
+Mio padre lavora in banca.|My father works in a bank.|Mon père travaille dans une banque.|Mein Vater arbeitet bei einer Bank.
+Mia nonna ha ottant'anni.|My grandmother is eighty.|Ma grand-mère a quatre-vingts ans.|Meine Oma ist achtzig.
+Lui è alto e simpatico.|He is tall and nice.|Il est grand et sympathique.|Er ist groß und nett.
+Lei ha i capelli lunghi.|She has long hair.|Elle a les cheveux longs.|Sie hat lange Haare.`},
+
+{l:'A1',t:'Cibo e bevande',w:`
+l'acqua|water|l'eau (f)|das Wasser
+il pane|bread|le pain|das Brot
+il latte|milk|le lait|die Milch
+il caffè|coffee|le café|der Kaffee
+il tè|tea|le thé|der Tee
+il vino|wine|le vin|der Wein
+la birra|beer|la bière|das Bier
+il formaggio|cheese|le fromage|der Käse
+la carne|meat|la viande|das Fleisch
+il pesce|fish|le poisson|der Fisch
+la mela|apple|la pomme|der Apfel
+l'uovo|egg|l'œuf (m)|das Ei
+la colazione|breakfast|le petit-déjeuner|das Frühstück
+la cena|dinner|le dîner|das Abendessen
+mangiare|to eat|manger|essen
+bere|to drink|boire|trinken`,p:`
+Ho fame.|I'm hungry.|J'ai faim.|Ich habe Hunger.
+Ho sete.|I'm thirsty.|J'ai soif.|Ich habe Durst.
+Vorrei un caffè, per favore.|I'd like a coffee, please.|Je voudrais un café, s'il vous plaît.|Ich hätte gern einen Kaffee, bitte.
+Il conto, per favore.|The bill, please.|L'addition, s'il vous plaît.|Die Rechnung, bitte.
+Non mangio carne.|I don't eat meat.|Je ne mange pas de viande.|Ich esse kein Fleisch.
+È delizioso!|It's delicious!|C'est délicieux !|Das ist lecker!
+Un tavolo per due, per favore.|A table for two, please.|Une table pour deux, s'il vous plaît.|Einen Tisch für zwei, bitte.
+Cosa mi consiglia?|What do you recommend?|Qu'est-ce que vous me conseillez ?|Was empfehlen Sie mir?`},
+
+{l:'A1',t:'Casa e colori',w:`
+la casa|house/home|la maison|das Haus
+la camera da letto|bedroom|la chambre|das Schlafzimmer
+la cucina|kitchen|la cuisine|die Küche
+il bagno|bathroom|la salle de bains|das Badezimmer
+la porta|door|la porte|die Tür
+la finestra|window|la fenêtre|das Fenster
+il tavolo|table|la table|der Tisch
+la sedia|chair|la chaise|der Stuhl
+il letto|bed|le lit|das Bett
+rosso|red|rouge|rot
+blu|blue|bleu|blau
+verde|green|vert|grün
+giallo|yellow|jaune|gelb
+nero|black|noir|schwarz
+bianco|white|blanc|weiß
+grande|big|grand|groß
+piccolo|small|petit|klein`,p:`
+Abito in un appartamento.|I live in a flat./I live in an apartment.|J'habite dans un appartement.|Ich wohne in einer Wohnung.
+La cucina è piccola.|The kitchen is small.|La cuisine est petite.|Die Küche ist klein.
+Dov'è il bagno?|Where is the toilet?|Où sont les toilettes ?|Wo ist die Toilette?
+La mia casa ha tre stanze.|My house has three rooms.|Ma maison a trois pièces.|Mein Haus hat drei Zimmer.
+La porta è aperta.|The door is open.|La porte est ouverte.|Die Tür ist offen.
+Il mio colore preferito è il blu.|My favourite colour is blue.|Ma couleur préférée est le bleu.|Meine Lieblingsfarbe ist Blau.
+C'è un letto nella camera.|There is a bed in the room.|Il y a un lit dans la chambre.|Im Zimmer steht ein Bett.
+La macchina è rossa.|The car is red.|La voiture est rouge.|Das Auto ist rot.`},
+
+{l:'A1',t:'Città e indicazioni',w:`
+la città|city/town|la ville|die Stadt
+la strada|street/road|la rue|die Straße
+la stazione|station|la gare|der Bahnhof
+l'aeroporto|airport|l'aéroport (m)|der Flughafen
+la banca|bank|la banque|die Bank
+il negozio|shop/store|le magasin|das Geschäft
+il supermercato|supermarket|le supermarché|der Supermarkt
+la farmacia|pharmacy/chemist's|la pharmacie|die Apotheke
+l'ospedale|hospital|l'hôpital (m)|das Krankenhaus
+a destra|on the right/right|à droite|rechts
+a sinistra|on the left/left|à gauche|links
+dritto|straight ahead/straight on|tout droit|geradeaus
+vicino|near/close|près|nah/in der Nähe
+lontano|far|loin|weit`,p:`
+Dov'è la stazione?|Where is the station?|Où est la gare ?|Wo ist der Bahnhof?
+Giri a destra.|Turn right.|Tournez à droite.|Biegen Sie rechts ab.
+Vada sempre dritto.|Go straight ahead.|Allez tout droit.|Gehen Sie geradeaus.
+È lontano da qui?|Is it far from here?|C'est loin d'ici ?|Ist es weit von hier?
+È a cinque minuti a piedi.|It's a five-minute walk.|C'est à cinq minutes à pied.|Es ist fünf Minuten zu Fuß.
+C'è una farmacia qui vicino?|Is there a pharmacy near here?|Il y a une pharmacie près d'ici ?|Gibt es hier in der Nähe eine Apotheke?
+Mi sono perso.|I'm lost.|Je suis perdu.|Ich habe mich verlaufen.
+Prendo l'autobus.|I take the bus.|Je prends le bus.|Ich nehme den Bus.`},
+
+{l:'A2',t:'La giornata',w:`
+svegliarsi|to wake up|se réveiller|aufwachen
+alzarsi|to get up|se lever|aufstehen
+lavarsi|to wash (oneself)|se laver|sich waschen
+vestirsi|to get dressed|s'habiller|sich anziehen
+fare colazione|to have breakfast|prendre le petit-déjeuner|frühstücken
+lavorare|to work|travailler|arbeiten
+studiare|to study|étudier|lernen/studieren
+cucinare|to cook|cuisiner/faire la cuisine|kochen
+dormire|to sleep|dormir|schlafen
+presto|early|tôt|früh
+tardi|late|tard|spät
+sempre|always|toujours|immer
+spesso|often|souvent|oft
+mai|never|jamais|nie
+di solito|usually|d'habitude|normalerweise`,p:`
+Mi sveglio alle sette.|I wake up at seven.|Je me réveille à sept heures.|Ich wache um sieben Uhr auf.
+Faccio la doccia ogni mattina.|I take a shower every morning.|Je prends une douche tous les matins.|Ich dusche jeden Morgen.
+Vado al lavoro in treno.|I go to work by train.|Je vais au travail en train.|Ich fahre mit dem Zug zur Arbeit.
+Di solito pranzo a mezzogiorno.|I usually have lunch at noon.|D'habitude, je déjeune à midi.|Normalerweise esse ich um zwölf Uhr zu Mittag.
+La sera guardo la televisione.|In the evening I watch TV.|Le soir, je regarde la télévision.|Abends sehe ich fern.
+Non bevo mai caffè dopo cena.|I never drink coffee after dinner.|Je ne bois jamais de café après le dîner.|Ich trinke nie Kaffee nach dem Abendessen.
+Vado a letto a mezzanotte.|I go to bed at midnight.|Je me couche à minuit.|Ich gehe um Mitternacht ins Bett.
+Il fine settimana mi riposo.|At the weekend I relax.|Le week-end, je me repose.|Am Wochenende ruhe ich mich aus.`},
+
+{l:'A2',t:'Fare acquisti',w:`
+il prezzo|price|le prix|der Preis
+caro|expensive|cher|teuer
+economico|cheap|pas cher/bon marché|billig/günstig
+i soldi|money|l'argent (m)|das Geld
+la carta di credito|credit card|la carte de crédit/la carte bancaire|die Kreditkarte
+lo scontrino|receipt|le ticket de caisse/le reçu|der Kassenbon/die Quittung
+la taglia|size|la taille|die Größe
+i vestiti|clothes|les vêtements|die Kleidung
+la camicia|shirt|la chemise|das Hemd
+i pantaloni|trousers/pants|le pantalon|die Hose
+le scarpe|shoes|les chaussures|die Schuhe
+lo sconto|discount|la réduction/la remise|der Rabatt
+comprare|to buy|acheter|kaufen
+pagare|to pay|payer|bezahlen
+provare (un vestito)|to try on|essayer|anprobieren`,p:`
+Quanto costa questa giacca?|How much is this jacket?|Combien coûte cette veste ?|Wie viel kostet diese Jacke?
+Posso provarla?|Can I try it on?|Je peux l'essayer ?|Kann ich sie anprobieren?
+Avete una taglia più grande?|Do you have a bigger size?|Vous avez une taille plus grande ?|Haben Sie eine größere Größe?
+Posso pagare con la carta?|Can I pay by card?|Je peux payer par carte ?|Kann ich mit Karte bezahlen?
+È troppo caro.|It's too expensive.|C'est trop cher.|Das ist zu teuer.
+Sto solo guardando, grazie.|I'm just looking, thanks.|Je regarde seulement, merci.|Ich schaue nur, danke.
+Lo prendo.|I'll take it.|Je le prends.|Ich nehme es.
+Dove sono i camerini?|Where are the changing rooms?|Où sont les cabines d'essayage ?|Wo sind die Umkleidekabinen?`},
+
+{l:'A2',t:'Viaggi e trasporti',w:`
+il viaggio|trip/journey|le voyage|die Reise
+il biglietto|ticket|le billet|die Fahrkarte/das Ticket
+il treno|train|le train|der Zug
+l'aereo|plane/airplane|l'avion (m)|das Flugzeug
+la valigia|suitcase|la valise|der Koffer
+il passaporto|passport|le passeport|der Reisepass/der Pass
+l'albergo|hotel|l'hôtel (m)|das Hotel
+la prenotazione|booking/reservation|la réservation|die Buchung/die Reservierung
+il binario|platform|le quai/la voie|das Gleis
+il ritardo|delay|le retard|die Verspätung
+partire|to leave/to depart|partir|abfahren/abreisen
+arrivare|to arrive|arriver|ankommen
+prenotare|to book|réserver|buchen/reservieren
+le vacanze|holiday/vacation|les vacances (f)|der Urlaub`,p:`
+Un biglietto di andata e ritorno per Parigi, per favore.|A return ticket to Paris, please.|Un aller-retour pour Paris, s'il vous plaît.|Eine Rückfahrkarte nach Paris, bitte.
+A che ora parte il treno?|What time does the train leave?|À quelle heure part le train ?|Wann fährt der Zug ab?
+Il treno è in ritardo.|The train is late.|Le train est en retard.|Der Zug hat Verspätung.
+Ho prenotato una camera doppia.|I've booked a double room.|J'ai réservé une chambre double.|Ich habe ein Doppelzimmer gebucht.
+A che ora è la colazione?|What time is breakfast?|À quelle heure est le petit-déjeuner ?|Wann gibt es Frühstück?
+Da quale binario parte?|Which platform does it leave from?|Il part de quel quai ?|Von welchem Gleis fährt er ab?
+L'anno scorso sono andato in Spagna.|Last year I went to Spain.|L'année dernière, je suis allé en Espagne.|Letztes Jahr bin ich nach Spanien gefahren.
+Buon viaggio!|Have a good trip!|Bon voyage !|Gute Reise!`},
+
+{l:'A2',t:'Salute e corpo',w:`
+la testa|head|la tête|der Kopf
+il braccio|arm|le bras|der Arm
+la mano|hand|la main|die Hand
+la gamba|leg|la jambe|das Bein
+il piede|foot|le pied|der Fuß
+la schiena|back|le dos|der Rücken
+la pancia|stomach/belly|le ventre|der Bauch
+la gola|throat|la gorge|der Hals
+il dente|tooth|la dent|der Zahn
+il medico|doctor|le médecin|der Arzt
+la medicina|medicine|le médicament|das Medikament
+la febbre|fever/temperature|la fièvre|das Fieber
+malato|ill/sick|malade|krank
+stanco|tired|fatigué|müde`,p:`
+Mi fa male la testa.|I have a headache.|J'ai mal à la tête.|Ich habe Kopfschmerzen.
+Non mi sento bene.|I don't feel well.|Je ne me sens pas bien.|Ich fühle mich nicht gut.
+Ho la febbre.|I have a temperature./I have a fever.|J'ai de la fièvre.|Ich habe Fieber.
+Devo andare dal medico.|I need to see a doctor.|Je dois aller chez le médecin.|Ich muss zum Arzt gehen.
+Sono allergico alla penicillina.|I'm allergic to penicillin.|Je suis allergique à la pénicilline.|Ich bin allergisch gegen Penicillin.
+Prenda questa medicina due volte al giorno.|Take this medicine twice a day.|Prenez ce médicament deux fois par jour.|Nehmen Sie dieses Medikament zweimal am Tag.
+Chiamate un'ambulanza!|Call an ambulance!|Appelez une ambulance !|Rufen Sie einen Krankenwagen!
+Riposati e bevi molta acqua.|Rest and drink lots of water.|Repose-toi et bois beaucoup d'eau.|Ruh dich aus und trink viel Wasser.`},
+
+{l:'A2',t:'Tempo libero',w:`
+lo sport|sport|le sport|der Sport
+il calcio|football/soccer|le football|der Fußball
+nuotare|to swim|nager|schwimmen
+correre|to run|courir|laufen/rennen
+leggere|to read|lire|lesen
+il libro|book|le livre|das Buch
+il film|film/movie|le film|der Film
+la musica|music|la musique|die Musik
+suonare la chitarra|to play the guitar|jouer de la guitare|Gitarre spielen
+ballare|to dance|danser|tanzen
+il museo|museum|le musée|das Museum
+la passeggiata|walk|la promenade|der Spaziergang
+il tempo libero|free time/spare time|le temps libre|die Freizeit
+divertente|fun/funny|amusant/drôle|lustig`,p:`
+Cosa fai nel tempo libero?|What do you do in your free time?|Qu'est-ce que tu fais pendant ton temps libre ?|Was machst du in deiner Freizeit?
+Mi piace leggere.|I like reading.|J'aime lire.|Ich lese gern.
+Gioco a calcio il sabato.|I play football on Saturdays.|Je joue au foot le samedi.|Ich spiele samstags Fußball.
+Andiamo al cinema stasera?|Shall we go to the cinema tonight?|On va au cinéma ce soir ?|Gehen wir heute Abend ins Kino?
+Non mi piace il jazz.|I don't like jazz.|Je n'aime pas le jazz.|Ich mag keinen Jazz.
+Che tipo di musica ascolti?|What kind of music do you listen to?|Quel genre de musique tu écoutes ?|Welche Musik hörst du?
+Faccio una passeggiata nel parco.|I'm going for a walk in the park.|Je fais une promenade dans le parc.|Ich mache einen Spaziergang im Park.
+Che bella idea!|What a great idea!|Quelle bonne idée !|Was für eine gute Idee!`},
+
+{l:'A2',t:'Meteo e stagioni',w:`
+il tempo (meteo)|weather|le temps/la météo|das Wetter
+il sole|sun|le soleil|die Sonne
+la pioggia|rain|la pluie|der Regen
+la neve|snow|la neige|der Schnee
+il vento|wind|le vent|der Wind
+la nuvola|cloud|le nuage|die Wolke
+caldo|hot/warm|chaud|heiß/warm
+freddo|cold|froid|kalt
+la primavera|spring|le printemps|der Frühling
+l'estate|summer|l'été (m)|der Sommer
+l'autunno|autumn/fall|l'automne (m)|der Herbst
+l'inverno|winter|l'hiver (m)|der Winter
+l'ombrello|umbrella|le parapluie|der Regenschirm`,p:`
+Che tempo fa?|What's the weather like?|Quel temps fait-il ?|Wie ist das Wetter?
+Oggi fa caldo.|It's hot today.|Il fait chaud aujourd'hui.|Heute ist es heiß.
+Sta piovendo.|It's raining.|Il pleut.|Es regnet.
+Domani nevicherà.|It will snow tomorrow.|Il va neiger demain.|Morgen wird es schneien.
+C'è molto vento.|It's very windy.|Il y a beaucoup de vent.|Es ist sehr windig.
+Porta l'ombrello!|Take an umbrella!|Prends ton parapluie !|Nimm einen Regenschirm mit!
+La mia stagione preferita è l'autunno.|My favourite season is autumn.|Ma saison préférée est l'automne.|Meine Lieblingsjahreszeit ist der Herbst.
+Il cielo è nuvoloso.|The sky is cloudy.|Le ciel est nuageux.|Der Himmel ist bewölkt.`},
+
+{l:'B1',t:'Il lavoro',w:`
+il lavoro|job/work|le travail|die Arbeit
+il collega|colleague|le collègue|der Kollege
+il capo|boss|le patron/le chef|der Chef
+lo stipendio|salary|le salaire|das Gehalt
+la riunione|meeting|la réunion|die Besprechung/das Meeting
+il colloquio di lavoro|job interview|l'entretien d'embauche (m)|das Vorstellungsgespräch
+il curriculum|CV/résumé|le CV|der Lebenslauf
+l'azienda|company|l'entreprise (f)|das Unternehmen/die Firma
+assumere|to hire|embaucher/engager|einstellen
+licenziare|to fire/to dismiss|licencier|entlassen
+la scadenza|deadline|la date limite/l'échéance (f)|die Frist/die Deadline
+l'esperienza|experience|l'expérience (f)|die Erfahrung
+il contratto|contract|le contrat|der Vertrag
+la pensione|retirement|la retraite|die Rente`,p:`
+Che lavoro fai?|What do you do for a living?|Qu'est-ce que tu fais dans la vie ?|Was machst du beruflich?
+Lavoro come ingegnere da cinque anni.|I've been working as an engineer for five years.|Je travaille comme ingénieur depuis cinq ans.|Ich arbeite seit fünf Jahren als Ingenieur.
+Ho una riunione alle dieci.|I have a meeting at ten.|J'ai une réunion à dix heures.|Ich habe um zehn Uhr eine Besprechung.
+Sto cercando un nuovo lavoro.|I'm looking for a new job.|Je cherche un nouveau travail.|Ich suche eine neue Stelle.
+Potrebbe mandarmi il documento entro venerdì?|Could you send me the document by Friday?|Pourriez-vous m'envoyer le document d'ici vendredi ?|Könnten Sie mir das Dokument bis Freitag schicken?
+Lavoro da casa due giorni alla settimana.|I work from home two days a week.|Je fais du télétravail deux jours par semaine.|Ich arbeite zwei Tage pro Woche im Homeoffice.
+Quali sono i suoi punti di forza?|What are your strengths?|Quels sont vos points forts ?|Was sind Ihre Stärken?
+Mi hanno offerto una promozione.|I've been offered a promotion.|On m'a proposé une promotion.|Man hat mir eine Beförderung angeboten.`},
+
+{l:'B1',t:'Raccontare il passato',w:`
+ricordare|to remember|se souvenir/se rappeler|sich erinnern
+succedere|to happen|se passer/arriver|passieren/geschehen
+decidere|to decide|décider|entscheiden
+diventare|to become|devenir|werden
+traslocare|to move (house)|déménager|umziehen
+crescere|to grow up|grandir|aufwachsen
+l'infanzia|childhood|l'enfance (f)|die Kindheit
+il ricordo|memory|le souvenir|die Erinnerung
+all'improvviso|suddenly|soudain/tout à coup|plötzlich
+alla fine|in the end/finally|finalement/à la fin|schließlich/am Ende
+una volta|once|une fois|einmal
+fa (dieci anni fa)|ago|il y a|vor
+mentre|while|pendant que|während
+da allora|since then|depuis|seitdem`,p:`
+Quando ero piccolo, vivevo in campagna.|When I was little, I lived in the countryside.|Quand j'étais petit, je vivais à la campagne.|Als ich klein war, wohnte ich auf dem Land.
+Ci siamo conosciuti dieci anni fa.|We met ten years ago.|Nous nous sommes rencontrés il y a dix ans.|Wir haben uns vor zehn Jahren kennengelernt.
+Cos'è successo?|What happened?|Qu'est-ce qui s'est passé ?|Was ist passiert?
+Mentre cucinavo, è squillato il telefono.|While I was cooking, the phone rang.|Pendant que je cuisinais, le téléphone a sonné.|Während ich kochte, klingelte das Telefon.
+Non sono mai stato in Giappone.|I've never been to Japan.|Je ne suis jamais allé au Japon.|Ich war noch nie in Japan.
+Avevo già mangiato quando sei arrivato.|I had already eaten when you arrived.|J'avais déjà mangé quand tu es arrivé.|Ich hatte schon gegessen, als du angekommen bist.
+È stato il giorno più bello della mia vita.|It was the best day of my life.|C'était le plus beau jour de ma vie.|Es war der schönste Tag meines Lebens.
+Mi ricordo ancora la mia prima maestra.|I still remember my first teacher.|Je me souviens encore de ma première institutrice.|Ich erinnere mich noch an meine erste Lehrerin.`},
+
+{l:'B1',t:'Opinioni e sentimenti',w:`
+felice|happy|heureux|glücklich
+triste|sad|triste|traurig
+arrabbiato|angry|en colère/fâché|wütend/sauer
+preoccupato|worried|inquiet|besorgt
+deluso|disappointed|déçu|enttäuscht
+sorpreso|surprised|surpris|überrascht
+orgoglioso|proud|fier|stolz
+nervoso|nervous|nerveux|nervös
+la paura|fear|la peur|die Angst
+l'opinione|opinion|l'avis (m)/l'opinion (f)|die Meinung
+essere d'accordo|to agree|être d'accord|einverstanden sein/zustimmen
+secondo me|in my opinion|à mon avis|meiner Meinung nach
+pensare|to think|penser|denken
+sperare|to hope|espérer|hoffen`,p:`
+Secondo me, hai ragione.|In my opinion, you're right.|À mon avis, tu as raison.|Meiner Meinung nach hast du recht.
+Non sono d'accordo con te.|I don't agree with you./I disagree with you.|Je ne suis pas d'accord avec toi.|Ich bin nicht deiner Meinung.
+Penso che sia una buona idea.|I think it's a good idea.|Je pense que c'est une bonne idée.|Ich denke, das ist eine gute Idee.
+Sono molto contento per te!|I'm really happy for you!|Je suis très content pour toi !|Ich freue mich sehr für dich!
+Mi dà fastidio quando la gente urla.|It annoys me when people shout.|Ça m'énerve quand les gens crient.|Es nervt mich, wenn Leute schreien.
+Spero che tu stia meglio.|I hope you feel better.|J'espère que tu vas mieux.|Ich hoffe, es geht dir besser.
+Ho paura dei ragni.|I'm afraid of spiders.|J'ai peur des araignées.|Ich habe Angst vor Spinnen.
+Dipende dalla situazione.|It depends on the situation.|Ça dépend de la situation.|Das hängt von der Situation ab.`},
+
+{l:'B1',t:'Ambiente e natura',w:`
+l'ambiente|environment|l'environnement (m)|die Umwelt
+la natura|nature|la nature|die Natur
+il bosco|forest/woods|la forêt|der Wald
+il fiume|river|la rivière/le fleuve|der Fluss
+il mare|sea|la mer|das Meer
+la montagna|mountain|la montagne|der Berg
+l'albero|tree|l'arbre (m)|der Baum
+l'inquinamento|pollution|la pollution|die Umweltverschmutzung
+il riciclaggio|recycling|le recyclage|das Recycling
+i rifiuti|waste/rubbish|les déchets (m)|der Müll/der Abfall
+il clima|climate|le climat|das Klima
+l'energia|energy|l'énergie (f)|die Energie
+proteggere|to protect|protéger|schützen
+sprecare|to waste|gaspiller|verschwenden`,p:`
+Dobbiamo proteggere l'ambiente.|We must protect the environment.|Nous devons protéger l'environnement.|Wir müssen die Umwelt schützen.
+Faccio la raccolta differenziata.|I separate my rubbish for recycling./I recycle.|Je fais le tri sélectif.|Ich trenne den Müll.
+Il riscaldamento globale è un problema serio.|Global warming is a serious problem.|Le réchauffement climatique est un problème grave.|Die Erderwärmung ist ein ernstes Problem.
+Vado al lavoro in bicicletta per inquinare meno.|I cycle to work to pollute less.|Je vais au travail à vélo pour moins polluer.|Ich fahre mit dem Fahrrad zur Arbeit, um die Umwelt weniger zu belasten.
+Non sprecare l'acqua!|Don't waste water!|Ne gaspille pas l'eau !|Verschwende kein Wasser!
+In montagna l'aria è più pulita.|The air is cleaner in the mountains.|À la montagne, l'air est plus pur.|In den Bergen ist die Luft sauberer.
+Bisognerebbe usare più energia rinnovabile.|We should use more renewable energy.|Il faudrait utiliser plus d'énergie renouvelable.|Man sollte mehr erneuerbare Energie nutzen.
+La plastica inquina gli oceani.|Plastic pollutes the oceans.|Le plastique pollue les océans.|Plastik verschmutzt die Ozeane.`},
+
+{l:'B1',t:'Tecnologia e media',w:`
+il computer|computer|l'ordinateur (m)|der Computer
+il cellulare|mobile phone/cell phone|le portable|das Handy
+lo schermo|screen|l'écran (m)|der Bildschirm
+la password|password|le mot de passe|das Passwort
+scaricare|to download|télécharger|herunterladen
+caricare (un file)|to upload|mettre en ligne/téléverser|hochladen
+il sito web|website|le site web/le site internet|die Website/die Webseite
+le notizie|news|les informations (f)/les infos (f)|die Nachrichten
+il giornale|newspaper|le journal|die Zeitung
+la rete|network|le réseau|das Netz/das Netzwerk
+i social|social media|les réseaux sociaux|die sozialen Medien
+inviare|to send|envoyer|schicken/senden
+la batteria|battery|la batterie|der Akku
+l'applicazione|app|l'application (f)/l'appli (f)|die App`,p:`
+Il mio telefono è scarico.|My phone is dead./My phone battery is dead.|Mon portable est déchargé.|Mein Akku ist leer.
+Mi mandi il link?|Can you send me the link?|Tu peux m'envoyer le lien ?|Kannst du mir den Link schicken?
+Ho dimenticato la password.|I've forgotten my password.|J'ai oublié mon mot de passe.|Ich habe mein Passwort vergessen.
+Qual è la password del wifi?|What's the Wi-Fi password?|Quel est le mot de passe du wifi ?|Wie lautet das WLAN-Passwort?
+Passo troppo tempo sui social.|I spend too much time on social media.|Je passe trop de temps sur les réseaux sociaux.|Ich verbringe zu viel Zeit in den sozialen Medien.
+Hai letto le notizie di oggi?|Have you read today's news?|Tu as lu les infos aujourd'hui ?|Hast du die Nachrichten von heute gelesen?
+Il computer non si accende.|The computer won't turn on.|L'ordinateur ne s'allume pas.|Der Computer geht nicht an.
+Devo aggiornare l'applicazione.|I need to update the app.|Je dois mettre à jour l'application.|Ich muss die App aktualisieren.`},
+
+{l:'B2',t:'Società e attualità',w:`
+la società|society|la société|die Gesellschaft
+il governo|government|le gouvernement|die Regierung
+le elezioni|elections|les élections (f)|die Wahlen
+il cittadino|citizen|le citoyen|der Bürger
+la disoccupazione|unemployment|le chômage|die Arbeitslosigkeit
+l'immigrazione|immigration|l'immigration (f)|die Einwanderung
+l'uguaglianza|equality|l'égalité (f)|die Gleichheit/die Gleichberechtigung
+i diritti|rights|les droits (m)|die Rechte
+la povertà|poverty|la pauvreté|die Armut
+la sfida|challenge|le défi|die Herausforderung
+la manifestazione|demonstration/protest|la manifestation|die Demonstration
+il sondaggio|poll/survey|le sondage|die Umfrage
+aumentare|to increase/to rise|augmenter|steigen/zunehmen
+diminuire|to decrease/to fall|diminuer/baisser|sinken/abnehmen`,p:`
+La disoccupazione giovanile è in aumento.|Youth unemployment is on the rise.|Le chômage des jeunes est en hausse.|Die Jugendarbeitslosigkeit nimmt zu.
+Il governo ha annunciato nuove misure.|The government has announced new measures.|Le gouvernement a annoncé de nouvelles mesures.|Die Regierung hat neue Maßnahmen angekündigt.
+Secondo un recente sondaggio, la maggioranza è contraria.|According to a recent poll, the majority is against it.|Selon un sondage récent, la majorité est contre.|Laut einer aktuellen Umfrage ist die Mehrheit dagegen.
+È un tema molto controverso.|It's a very controversial issue.|C'est un sujet très controversé.|Das ist ein sehr umstrittenes Thema.
+Bisogna garantire pari opportunità a tutti.|Equal opportunities must be guaranteed for everyone.|Il faut garantir l'égalité des chances pour tous.|Man muss allen Chancengleichheit garantieren.
+Migliaia di persone sono scese in piazza.|Thousands of people took to the streets.|Des milliers de personnes sont descendues dans la rue.|Tausende Menschen gingen auf die Straße.
+Il divario tra ricchi e poveri si sta allargando.|The gap between rich and poor is widening.|L'écart entre riches et pauvres se creuse.|Die Kluft zwischen Arm und Reich wird größer.
+Andrai a votare domenica?|Are you going to vote on Sunday?|Tu vas voter dimanche ?|Gehst du am Sonntag wählen?`},
+
+{l:'B2',t:'Argomentare',w:`
+tuttavia|however|cependant/pourtant|jedoch/allerdings
+inoltre|moreover/furthermore|de plus/en outre|außerdem/darüber hinaus
+quindi|therefore/so|donc|also/deshalb
+d'altra parte|on the other hand|d'un autre côté/par ailleurs|andererseits
+nonostante|despite/in spite of|malgré|trotz
+sebbene|although|bien que|obwohl
+infatti|in fact/indeed|en effet|tatsächlich/in der Tat
+per esempio|for example|par exemple|zum Beispiel
+innanzitutto|first of all/firstly|tout d'abord/premièrement|zunächst/erstens
+in conclusione|in conclusion|en conclusion|abschließend/zusammenfassend
+il vantaggio|advantage|l'avantage (m)|der Vorteil
+lo svantaggio|disadvantage|l'inconvénient (m)|der Nachteil
+l'argomentazione|argument/line of reasoning|l'argumentation (f)|die Argumentation
+convincere|to convince|convaincre|überzeugen`,p:`
+Da un lato è utile, dall'altro è costoso.|On the one hand it's useful, on the other it's expensive.|D'un côté c'est utile, de l'autre c'est cher.|Einerseits ist es nützlich, andererseits ist es teuer.
+Sebbene piova, usciamo lo stesso.|Although it's raining, we're going out anyway.|Bien qu'il pleuve, nous sortons quand même.|Obwohl es regnet, gehen wir trotzdem raus.
+Non sono del tutto convinto.|I'm not entirely convinced.|Je ne suis pas entièrement convaincu.|Ich bin nicht ganz überzeugt.
+Vorrei sottolineare un aspetto importante.|I'd like to highlight an important point.|J'aimerais souligner un point important.|Ich möchte einen wichtigen Punkt hervorheben.
+È vero, ma bisogna considerare anche i costi.|That's true, but we also need to consider the costs.|C'est vrai, mais il faut aussi tenir compte des coûts.|Das stimmt, aber man muss auch die Kosten berücksichtigen.
+I vantaggi superano gli svantaggi.|The advantages outweigh the disadvantages.|Les avantages l'emportent sur les inconvénients.|Die Vorteile überwiegen die Nachteile.
+Ciò dimostra che avevamo ragione.|This shows that we were right.|Cela montre que nous avions raison.|Das zeigt, dass wir recht hatten.
+In altre parole, dobbiamo cambiare strategia.|In other words, we need to change our strategy.|En d'autres termes, nous devons changer de stratégie.|Mit anderen Worten: Wir müssen unsere Strategie ändern.`},
+
+{l:'B2',t:'Economia e consumi',w:`
+l'economia|economy|l'économie (f)|die Wirtschaft
+il mercato|market|le marché|der Markt
+la crescita|growth|la croissance|das Wachstum
+l'inflazione|inflation|l'inflation (f)|die Inflation
+il prestito|loan|le prêt/l'emprunt (m)|der Kredit/das Darlehen
+il mutuo|mortgage|le prêt immobilier|die Hypothek
+le tasse|taxes|les impôts (m)|die Steuern
+il bilancio|budget|le budget|das Budget/der Haushalt
+risparmiare|to save (money)|économiser/épargner|sparen
+investire|to invest|investir|investieren
+il consumatore|consumer|le consommateur|der Verbraucher
+il reddito|income|le revenu|das Einkommen
+la crisi|crisis|la crise|die Krise
+il debito|debt|la dette|die Schulden`,p:`
+I prezzi sono aumentati del dieci per cento.|Prices have gone up by ten percent.|Les prix ont augmenté de dix pour cent.|Die Preise sind um zehn Prozent gestiegen.
+Sto risparmiando per comprare casa.|I'm saving up to buy a house.|J'économise pour acheter une maison.|Ich spare, um ein Haus zu kaufen.
+Abbiamo chiesto un mutuo alla banca.|We applied to the bank for a mortgage.|Nous avons demandé un prêt immobilier à la banque.|Wir haben bei der Bank einen Kredit beantragt.
+L'economia sta attraversando una fase difficile.|The economy is going through a difficult phase.|L'économie traverse une phase difficile.|Die Wirtschaft befindet sich in einer schwierigen Phase.
+Conviene confrontare le offerte prima di comprare.|It pays to compare offers before buying.|Il vaut mieux comparer les offres avant d'acheter.|Es lohnt sich, die Angebote vor dem Kauf zu vergleichen.
+Il potere d'acquisto delle famiglie è diminuito.|Household purchasing power has fallen.|Le pouvoir d'achat des ménages a baissé.|Die Kaufkraft der Haushalte ist gesunken.
+Vorrei restituire questo prodotto, è difettoso.|I'd like to return this product, it's faulty.|Je voudrais rendre ce produit, il est défectueux.|Ich möchte dieses Produkt zurückgeben, es ist defekt.
+Non possiamo permettercelo.|We can't afford it.|Nous ne pouvons pas nous le permettre.|Das können wir uns nicht leisten.`},
+
+{l:'B2',t:'Scienza e salute',w:`
+la ricerca|research|la recherche|die Forschung
+lo scienziato|scientist|le scientifique|der Wissenschaftler
+la scoperta|discovery|la découverte|die Entdeckung
+l'esperimento|experiment|l'expérience (f)|das Experiment
+la malattia|illness/disease|la maladie|die Krankheit
+il vaccino|vaccine|le vaccin|der Impfstoff
+la cura|treatment/cure|le traitement|die Behandlung
+il sintomo|symptom|le symptôme|das Symptom
+lo stile di vita|lifestyle|le mode de vie|der Lebensstil
+l'alimentazione|diet/nutrition|l'alimentation (f)|die Ernährung
+il cervello|brain|le cerveau|das Gehirn
+dimostrare|to prove/to demonstrate|démontrer/prouver|beweisen/nachweisen
+prevenire|to prevent|prévenir|vorbeugen/verhindern
+guarire|to recover/to heal|guérir|heilen/genesen`,p:`
+Gli studi dimostrano che il sonno è fondamentale.|Studies show that sleep is essential.|Les études montrent que le sommeil est essentiel.|Studien zeigen, dass Schlaf unerlässlich ist.
+Prevenire è meglio che curare.|Prevention is better than cure.|Mieux vaut prévenir que guérir.|Vorbeugen ist besser als heilen.
+Gli scienziati hanno fatto una scoperta importante.|Scientists have made an important discovery.|Les scientifiques ont fait une découverte importante.|Wissenschaftler haben eine wichtige Entdeckung gemacht.
+Un'alimentazione equilibrata riduce il rischio di malattie.|A balanced diet reduces the risk of disease.|Une alimentation équilibrée réduit le risque de maladies.|Eine ausgewogene Ernährung senkt das Krankheitsrisiko.
+Soffro di insonnia da mesi.|I've been suffering from insomnia for months.|Je souffre d'insomnie depuis des mois.|Ich leide seit Monaten an Schlaflosigkeit.
+I risultati devono ancora essere confermati.|The results have yet to be confirmed.|Les résultats doivent encore être confirmés.|Die Ergebnisse müssen noch bestätigt werden.
+Lo stress può influire sulla salute.|Stress can affect your health.|Le stress peut nuire à la santé.|Stress kann sich auf die Gesundheit auswirken.
+Ho preso un appuntamento con uno specialista.|I've made an appointment with a specialist.|J'ai pris rendez-vous avec un spécialiste.|Ich habe einen Termin bei einem Facharzt vereinbart.`},
+
+{l:'B2',t:'Relazioni e carattere',w:`
+affidabile|reliable|fiable|zuverlässig
+testardo|stubborn|têtu|stur
+generoso|generous|généreux|großzügig
+geloso|jealous|jaloux|eifersüchtig
+timido|shy|timide|schüchtern
+sincero|honest/sincere|sincère|ehrlich/aufrichtig
+egoista|selfish|égoïste|egoistisch
+la fiducia|trust|la confiance|das Vertrauen
+il rapporto|relationship|la relation|die Beziehung
+il litigio|argument/quarrel|la dispute|der Streit
+fidarsi|to trust|faire confiance|vertrauen
+andare d'accordo|to get along|s'entendre|sich verstehen
+innamorarsi|to fall in love|tomber amoureux|sich verlieben
+lasciarsi|to break up|se séparer/rompre|sich trennen`,p:`
+Vado molto d'accordo con mia sorella.|I get on very well with my sister.|Je m'entends très bien avec ma sœur.|Ich verstehe mich sehr gut mit meiner Schwester.
+Mi fido ciecamente di lui.|I trust him blindly.|J'ai une confiance aveugle en lui.|Ich vertraue ihm blind.
+Abbiamo litigato per una sciocchezza.|We argued over something silly.|On s'est disputés pour une bêtise.|Wir haben uns wegen einer Kleinigkeit gestritten.
+Si sono lasciati dopo tre anni.|They broke up after three years.|Ils se sont séparés après trois ans.|Sie haben sich nach drei Jahren getrennt.
+È uno su cui si può contare.|He's someone you can count on.|C'est quelqu'un sur qui on peut compter.|Er ist jemand, auf den man sich verlassen kann.
+Dovresti chiederle scusa.|You should apologise to her.|Tu devrais lui présenter tes excuses.|Du solltest dich bei ihr entschuldigen.
+Abbiamo molto in comune.|We have a lot in common.|Nous avons beaucoup de points communs.|Wir haben viel gemeinsam.
+Mi ha deluso profondamente.|He deeply disappointed me.|Il m'a profondément déçu.|Er hat mich zutiefst enttäuscht.`},
+
+{l:'C1',t:'Espressioni idiomatiche',w:`
+in bocca al lupo|good luck/break a leg|bonne chance|viel Glück/Hals- und Beinbruch
+costare un occhio della testa|to cost an arm and a leg|coûter les yeux de la tête|ein Vermögen kosten
+piove a dirotto|it's pouring/it's raining cats and dogs|il pleut des cordes|es regnet in Strömen
+essere al verde|to be broke|être fauché|pleite sein
+prendere in giro|to tease/to pull someone's leg|se moquer de|jemanden auf den Arm nehmen
+non vedere l'ora|can't wait/to look forward to|avoir hâte|es kaum erwarten können
+in quattro e quattr'otto|in no time/in a jiffy|en un rien de temps|im Handumdrehen
+a occhio e croce|roughly/at a rough guess|à vue de nez/à peu près|über den Daumen gepeilt
+essere un pezzo di pane|to have a heart of gold|être bon comme le pain|eine Seele von Mensch sein
+avere un diavolo per capello|to be in a foul mood|être d'une humeur massacrante|stinksauer sein
+tagliare corto|to cut a long story short|couper court|sich kurzfassen
+fare le ore piccole|to stay up late|se coucher très tard|bis spät in die Nacht aufbleiben
+acqua in bocca!|mum's the word!|motus et bouche cousue !|kein Wort darüber!`,p:`
+Non menare il can per l'aia.|Don't beat about the bush.|Ne tourne pas autour du pot.|Red nicht um den heißen Brei herum.
+Ho preso due piccioni con una fava.|I killed two birds with one stone.|J'ai fait d'une pierre deux coups.|Ich habe zwei Fliegen mit einer Klappe geschlagen.
+Mi hai tolto le parole di bocca.|You took the words right out of my mouth.|Tu m'as ôté les mots de la bouche.|Du sprichst mir aus der Seele.
+Ce l'ho sulla punta della lingua.|It's on the tip of my tongue.|Je l'ai sur le bout de la langue.|Es liegt mir auf der Zunge.
+Non è farina del tuo sacco.|That's not your own work.|Ce n'est pas de ton cru.|Das ist nicht auf deinem Mist gewachsen.
+Chi dorme non piglia pesci.|You snooze, you lose.|On n'a rien sans rien.|Ohne Fleiß kein Preis.
+Ha la testa fra le nuvole.|He has his head in the clouds.|Il est dans la lune.|Er ist mit den Gedanken ganz woanders.
+Non tutte le ciambelle riescono col buco.|You win some, you lose some.|On ne peut pas gagner à tous les coups.|Es kann nicht immer alles klappen.`},
+
+{l:'C1',t:'Linguaggio formale',w:`
+in allegato|attached/please find attached|ci-joint/en pièce jointe|anbei/im Anhang
+la richiesta|request|la demande|die Anfrage
+la proposta|proposal|la proposition|der Vorschlag
+il preventivo|quote/estimate|le devis|der Kostenvoranschlag
+la fattura|invoice|la facture|die Rechnung
+il reclamo|complaint|la réclamation|die Beschwerde/die Reklamation
+la trattativa|negotiation|la négociation|die Verhandlung
+l'ordine del giorno|agenda|l'ordre du jour (m)|die Tagesordnung
+il verbale|minutes|le compte rendu/le procès-verbal|das Protokoll
+l'obiettivo|objective/goal|l'objectif (m)|das Ziel
+la competenza|skill/expertise|la compétence|die Kompetenz
+rimandare|to postpone|reporter|verschieben
+confermare|to confirm|confirmer|bestätigen
+sollecitare|to follow up/to chase up|relancer|nachhaken`,p:`
+Gentile Signora Rossi,|Dear Ms Rossi,|Chère Madame Rossi,|Sehr geehrte Frau Rossi,
+In allegato trova il preventivo richiesto.|Please find attached the requested quote.|Veuillez trouver ci-joint le devis demandé.|Anbei finden Sie den gewünschten Kostenvoranschlag.
+La ringrazio per la sua cortese risposta.|Thank you for your kind reply.|Je vous remercie de votre aimable réponse.|Vielen Dank für Ihre freundliche Antwort.
+Resto a disposizione per qualsiasi chiarimento.|I remain at your disposal for any clarification.|Je reste à votre disposition pour toute précision.|Für Rückfragen stehe ich Ihnen gern zur Verfügung.
+Le scrivo in merito alla sua richiesta del tre marzo.|I am writing with regard to your request of the third of March.|Je vous écris au sujet de votre demande du trois mars.|Ich schreibe Ihnen bezüglich Ihrer Anfrage vom dritten März.
+Saremmo lieti di fissare un incontro.|We would be pleased to arrange a meeting.|Nous serions ravis d'organiser une rencontre.|Wir würden uns freuen, einen Termin zu vereinbaren.
+Purtroppo siamo costretti a rimandare la riunione.|Unfortunately we have to postpone the meeting.|Nous sommes malheureusement contraints de reporter la réunion.|Leider müssen wir die Besprechung verschieben.
+Cordiali saluti|Kind regards/Best regards|Cordialement|Mit freundlichen Grüßen`},
+
+{l:'C1',t:'Politica e diritto',w:`
+la legge|law|la loi|das Gesetz
+il tribunale|court|le tribunal|das Gericht
+il giudice|judge|le juge|der Richter
+l'avvocato|lawyer|l'avocat (m)|der Anwalt/der Rechtsanwalt
+la sentenza|ruling/verdict|le jugement|das Urteil
+il reato|crime/offence|le délit/l'infraction (f)|die Straftat
+la prova|evidence/proof|la preuve|der Beweis
+il parlamento|parliament|le parlement|das Parlament
+la riforma|reform|la réforme|die Reform
+il disegno di legge|bill|le projet de loi|der Gesetzentwurf
+la costituzione|constitution|la constitution|die Verfassung
+approvare (una legge)|to pass|adopter|verabschieden
+abolire|to abolish|abolir|abschaffen
+la corruzione|corruption|la corruption|die Korruption`,p:`
+Il parlamento ha approvato la riforma.|Parliament has passed the reform.|Le parlement a adopté la réforme.|Das Parlament hat die Reform verabschiedet.
+L'imputato è stato assolto per mancanza di prove.|The defendant was acquitted for lack of evidence.|L'accusé a été acquitté faute de preuves.|Der Angeklagte wurde aus Mangel an Beweisen freigesprochen.
+Nessuno è al di sopra della legge.|No one is above the law.|Nul n'est au-dessus de la loi.|Niemand steht über dem Gesetz.
+L'opposizione ha chiesto le dimissioni del ministro.|The opposition has called for the minister's resignation.|L'opposition a réclamé la démission du ministre.|Die Opposition hat den Rücktritt des Ministers gefordert.
+La libertà di stampa è un pilastro della democrazia.|Freedom of the press is a pillar of democracy.|La liberté de la presse est un pilier de la démocratie.|Die Pressefreiheit ist eine Säule der Demokratie.
+La legge entrerà in vigore l'anno prossimo.|The law will come into force next year.|La loi entrera en vigueur l'année prochaine.|Das Gesetz tritt nächstes Jahr in Kraft.
+Ha intenzione di fare ricorso.|He intends to appeal.|Il a l'intention de faire appel.|Er will Berufung einlegen.
+Il dibattito si è fatto sempre più acceso.|The debate became increasingly heated.|Le débat est devenu de plus en plus vif.|Die Debatte wurde immer hitziger.`},
+
+{l:'C1',t:'Cultura e arte',w:`
+il capolavoro|masterpiece|le chef-d'œuvre|das Meisterwerk
+la mostra|exhibition|l'exposition (f)|die Ausstellung
+il quadro|painting|le tableau|das Gemälde
+lo scrittore|writer|l'écrivain (m)|der Schriftsteller
+il romanzo|novel|le roman|der Roman
+la poesia|poem|le poème|das Gedicht
+il palcoscenico|stage|la scène|die Bühne
+il pubblico|audience|le public|das Publikum
+la recensione|review|la critique|die Rezension/die Kritik
+l'opera d'arte|work of art|l'œuvre d'art (f)|das Kunstwerk
+il patrimonio culturale|cultural heritage|le patrimoine culturel|das Kulturerbe
+commovente|moving/touching|émouvant|bewegend/ergreifend
+la trama|plot|l'intrigue (f)|die Handlung
+il personaggio|character|le personnage|die Figur`,p:`
+La mostra ha avuto un enorme successo di pubblico.|The exhibition was a huge success with the public.|L'exposition a connu un immense succès public.|Die Ausstellung war ein riesiger Publikumserfolg.
+Il romanzo è ambientato nella Parigi dell'Ottocento.|The novel is set in nineteenth-century Paris.|Le roman se déroule dans le Paris du dix-neuvième siècle.|Der Roman spielt im Paris des neunzehnten Jahrhunderts.
+È un'opera che fa riflettere.|It's a thought-provoking work.|C'est une œuvre qui fait réfléchir.|Es ist ein Werk, das zum Nachdenken anregt.
+La critica l'ha stroncato.|The critics panned it.|La critique l'a descendu en flammes.|Die Kritiker haben ihn verrissen.
+Il finale mi ha lasciato senza parole.|The ending left me speechless.|La fin m'a laissé sans voix.|Das Ende hat mich sprachlos gemacht.
+L'autore gioca con le aspettative del lettore.|The author plays with the reader's expectations.|L'auteur joue avec les attentes du lecteur.|Der Autor spielt mit den Erwartungen des Lesers.
+Questo quadro risale al Rinascimento.|This painting dates back to the Renaissance.|Ce tableau date de la Renaissance.|Dieses Gemälde stammt aus der Renaissance.
+L'interpretazione dell'attrice è stata magistrale.|The actress's performance was masterful.|L'interprétation de l'actrice a été magistrale.|Die Darstellung der Schauspielerin war meisterhaft.`},
+
+{l:'C1',t:'Connettivi e sfumature',w:`
+ciononostante|nevertheless/nonetheless|néanmoins|dennoch/trotzdem
+pertanto|consequently/therefore|par conséquent|folglich/somit
+qualora|should/in the event that|au cas où|falls/sofern
+purché|provided that|à condition que/pourvu que|vorausgesetzt, dass
+affinché|so that/in order that|afin que/pour que|damit
+benché|even though|quoique/bien que|obgleich/obwohl
+a meno che|unless|à moins que|es sei denn
+altrimenti|otherwise|sinon|sonst/ansonsten
+per quanto riguarda|as regards/with regard to|en ce qui concerne|hinsichtlich/bezüglich
+ammesso che|assuming that|à supposer que|angenommen, dass
+anzi|on the contrary/or rather|au contraire|im Gegenteil/vielmehr
+d'altronde|after all/besides|d'ailleurs|übrigens/schließlich
+eppure|and yet|et pourtant|und doch`,p:`
+Ti presto la macchina, purché tu me la riporti stasera.|I'll lend you the car, provided you bring it back tonight.|Je te prête la voiture, à condition que tu me la rendes ce soir.|Ich leihe dir das Auto, vorausgesetzt, du bringst es heute Abend zurück.
+Qualora ci fossero problemi, non esiti a contattarci.|Should there be any problems, do not hesitate to contact us.|Si jamais vous rencontrez des problèmes, n'hésitez pas à nous contacter.|Sollten Probleme auftreten, zögern Sie nicht, uns zu kontaktieren.
+Parlo lentamente affinché tutti capiscano.|I speak slowly so that everyone understands.|Je parle lentement afin que tout le monde comprenne.|Ich spreche langsam, damit alle es verstehen.
+Non verrò, a meno che tu non insista.|I won't come unless you insist.|Je ne viendrai pas, à moins que tu n'insistes.|Ich komme nicht, es sei denn, du bestehst darauf.
+Se l'avessi saputo, sarei venuto.|If I had known, I would have come.|Si je l'avais su, je serais venu.|Wenn ich das gewusst hätte, wäre ich gekommen.
+Non è stupido, anzi, è molto intelligente.|He's not stupid; on the contrary, he's very clever.|Il n'est pas bête, au contraire, il est très intelligent.|Er ist nicht dumm, im Gegenteil, er ist sehr klug.
+Per quanto ci provi, non riesco a capirlo.|However hard I try, I can't understand it.|J'ai beau essayer, je n'arrive pas à le comprendre.|So sehr ich mich auch bemühe, ich verstehe es nicht.
+Era tardi, eppure nessuno voleva andarsene.|It was late, and yet nobody wanted to leave.|Il était tard, et pourtant personne ne voulait partir.|Es war spät, und doch wollte niemand gehen.`},
+
+{l:'C2',t:'Lessico astratto',w:`
+ineluttabile|inevitable/inescapable|inéluctable|unausweichlich
+effimero|fleeting/ephemeral|éphémère|vergänglich/flüchtig
+la sfumatura|nuance|la nuance|die Nuance
+ambiguo|ambiguous|ambigu|zweideutig/mehrdeutig
+la consapevolezza|awareness|la prise de conscience|das Bewusstsein
+il paradosso|paradox|le paradoxe|das Paradox
+lungimirante|far-sighted/visionary|clairvoyant/visionnaire|weitsichtig
+eludere|to evade/to elude|éluder/esquiver|umgehen/ausweichen
+sminuire|to downplay/to belittle|minimiser|herunterspielen
+il pregiudizio|prejudice/bias|le préjugé|das Vorurteil
+inesorabile|relentless/inexorable|inexorable|unaufhaltsam/unerbittlich
+il malinteso|misunderstanding|le malentendu|das Missverständnis
+avvalorare|to corroborate/to substantiate|corroborer|untermauern/bekräftigen
+la parvenza|semblance|le semblant/l'apparence (f)|der Anschein`,p:`
+La questione è più sfaccettata di quanto sembri.|The issue is more multifaceted than it seems.|La question est plus complexe qu'il n'y paraît.|Die Frage ist vielschichtiger, als es scheint.
+Non si può prescindere dal contesto storico.|One cannot disregard the historical context.|On ne peut pas faire abstraction du contexte historique.|Man kann den historischen Kontext nicht außer Acht lassen.
+La sua argomentazione non regge a un esame approfondito.|His argument doesn't stand up to close scrutiny.|Son argumentation ne résiste pas à un examen approfondi.|Seine Argumentation hält einer genauen Prüfung nicht stand.
+Il successo, per quanto effimero, lo ha cambiato.|Success, however fleeting, changed him.|Le succès, aussi éphémère soit-il, l'a changé.|Der Erfolg, so flüchtig er auch war, hat ihn verändert.
+Ne va della nostra credibilità.|Our credibility is at stake.|Il y va de notre crédibilité.|Es geht um unsere Glaubwürdigkeit.
+Va da sé che la proposta andrà rivista.|It goes without saying that the proposal will have to be revised.|Il va de soi que la proposition devra être revue.|Es versteht sich von selbst, dass der Vorschlag überarbeitet werden muss.
+È un equilibrio precario tra libertà e sicurezza.|It's a precarious balance between freedom and security.|C'est un équilibre précaire entre liberté et sécurité.|Es ist ein prekäres Gleichgewicht zwischen Freiheit und Sicherheit.
+Lungi da me l'idea di criticarti.|Far be it from me to criticise you.|Loin de moi l'idée de te critiquer.|Es liegt mir fern, dich zu kritisieren.`},
+
+{l:'C2',t:'Proverbi e modi di dire',w:`
+la goccia che fa traboccare il vaso|the last straw|la goutte d'eau qui fait déborder le vase|der Tropfen, der das Fass zum Überlaufen bringt
+il gioco non vale la candela|it's not worth it/the game is not worth the candle|le jeu n'en vaut pas la chandelle|das ist die Mühe nicht wert
+il rovescio della medaglia|the other side of the coin|le revers de la médaille|die Kehrseite der Medaille
+fare buon viso a cattivo gioco|to put a brave face on it|faire contre mauvaise fortune bon cœur|gute Miene zum bösen Spiel machen
+gettare la spugna|to throw in the towel|jeter l'éponge|das Handtuch werfen
+cadere dalle nuvole|to be taken aback/to be flabbergasted|tomber des nues|aus allen Wolken fallen
+essere sulla stessa lunghezza d'onda|to be on the same wavelength|être sur la même longueur d'onde|auf derselben Wellenlänge sein
+avere la coda di paglia|to have a guilty conscience|ne pas avoir la conscience tranquille|ein schlechtes Gewissen haben
+mettere il carro davanti ai buoi|to put the cart before the horse|mettre la charrue avant les bœufs|das Pferd von hinten aufzäumen
+vendere la pelle dell'orso prima di averlo ucciso|to count your chickens before they hatch|vendre la peau de l'ours avant de l'avoir tué|den Tag nicht vor dem Abend loben`,p:`
+Tra il dire e il fare c'è di mezzo il mare.|Easier said than done.|C'est plus facile à dire qu'à faire.|Leichter gesagt als getan.
+Chi va piano va sano e va lontano.|Slow and steady wins the race.|Rien ne sert de courir, il faut partir à point.|Eile mit Weile.
+Non è tutto oro quel che luccica.|All that glitters is not gold.|Tout ce qui brille n'est pas or.|Es ist nicht alles Gold, was glänzt.
+L'abito non fa il monaco.|Don't judge a book by its cover.|L'habit ne fait pas le moine.|Der Schein trügt.
+Meglio tardi che mai.|Better late than never.|Mieux vaut tard que jamais.|Besser spät als nie.
+Chi la fa l'aspetti.|What goes around comes around.|Qui sème le vent récolte la tempête.|Wie man in den Wald hineinruft, so schallt es heraus.
+Quando il gatto non c'è, i topi ballano.|When the cat's away, the mice will play.|Quand le chat n'est pas là, les souris dansent.|Wenn die Katze aus dem Haus ist, tanzen die Mäuse.
+Il mattino ha l'oro in bocca.|The early bird catches the worm.|Le monde appartient à ceux qui se lèvent tôt.|Morgenstund hat Gold im Mund.`},
+
+{l:'C2',t:'Retorica e registro',w:`
+insinuare|to insinuate/to imply|insinuer/sous-entendre|andeuten/unterstellen
+ribadire|to reiterate|réaffirmer/réitérer|bekräftigen
+smentire|to deny/to refute|démentir|dementieren
+ammettere|to admit|admettre/avouer|zugeben
+borbottare|to mutter/to grumble|marmonner/ronchonner|murmeln/brummen
+sussurrare|to whisper|chuchoter|flüstern
+vantarsi|to boast/to brag|se vanter|prahlen/angeben
+lamentarsi|to complain|se plaindre|sich beschweren/klagen
+esitare|to hesitate|hésiter|zögern
+alludere|to allude/to hint|faire allusion|anspielen
+il sottinteso|implication/innuendo|le sous-entendu|die Andeutung
+l'eufemismo|euphemism|l'euphémisme (m)|der Euphemismus`,p:`
+Non intendevo dire questo.|That's not what I meant.|Ce n'est pas ce que je voulais dire.|So habe ich das nicht gemeint.
+Lo ha detto con una punta di ironia.|He said it with a hint of irony.|Il l'a dit avec une pointe d'ironie.|Er sagte es mit einem Hauch von Ironie.
+Leggendo tra le righe, si capisce che è scontento.|Reading between the lines, you can tell he's unhappy.|En lisant entre les lignes, on comprend qu'il est mécontent.|Wenn man zwischen den Zeilen liest, merkt man, dass er unzufrieden ist.
+Ha smentito categoricamente le voci.|He categorically denied the rumours.|Il a catégoriquement démenti les rumeurs.|Er hat die Gerüchte kategorisch dementiert.
+Mettiamola così: non è stato un successo.|Let's put it this way: it wasn't a success.|Disons que ça n'a pas été un succès.|Sagen wir es mal so: Es war kein Erfolg.
+A dirla tutta, non mi ha mai convinto.|To be perfectly honest, he never convinced me.|À vrai dire, il ne m'a jamais convaincu.|Ehrlich gesagt hat er mich nie überzeugt.
+Ha la tendenza a girare intorno alle questioni.|He tends to skirt around the issues.|Il a tendance à éluder les questions.|Er neigt dazu, um die Dinge herumzureden.
+Non vorrei sembrare scortese, ma devo insistere.|I don't wish to seem rude, but I must insist.|Je ne voudrais pas paraître impoli, mais je dois insister.|Ich möchte nicht unhöflich erscheinen, aber ich muss darauf bestehen.`}
+];
+
+const G={
+A1:{
+en:[
+['Il verbo «to be»','I am, you are, he/she/it is, we/you/they are. Nel parlato si usano le contrazioni: I\'m, you\'re, he\'s, we\'re. La negazione si forma con not (I\'m not), la domanda invertendo soggetto e verbo (Are you…?).',['I am Italian.|Sono italiano.','She is a teacher.|Lei è un\'insegnante.','Are you tired?|Sei stanco?']],
+['Present simple','Stessa forma per tutte le persone tranne la terza singolare, che prende -s (she works). Negazione con don\'t / doesn\'t, domande con do / does.',['She works in Milan.|Lei lavora a Milano.','I don\'t like coffee.|Non mi piace il caffè.','Do you speak Italian?|Parli italiano?']],
+['Articoli a / an / the','«a» davanti a suono consonantico, «an» davanti a suono vocalico. «the» è l\'unico articolo determinativo, uguale per maschile, femminile e plurale.',['a book|un libro','an apple|una mela','the houses|le case']]
+],
+fr:[
+['Être e avoir','être: je suis, tu es, il est, nous sommes, vous êtes, ils sont. avoir: j\'ai, tu as, il a, nous avons, vous avez, ils ont. L\'età si dice con avoir.',['Je suis italien.|Sono italiano.','J\'ai vingt ans.|Ho vent\'anni.','Nous avons un chat.|Abbiamo un gatto.']],
+['Articoli e partitivo','le / la / l\' / les (determinativi), un / une / des (indeterminativi). Per una quantità non precisa si usa il partitivo: du, de la, de l\', des.',['le livre, la table, les amis|il libro, il tavolo, gli amici','Je mange du pain.|Mangio del pane.','Il y a des fleurs.|Ci sono dei fiori.']],
+['Negazione ne … pas','La negazione circonda il verbo: ne prima, pas dopo. Davanti a vocale ne diventa n\'. Dopo la negazione, un / une / du / des diventano de.',['Je ne comprends pas.|Non capisco.','Ce n\'est pas cher.|Non è caro.','Je n\'ai pas de voiture.|Non ho la macchina.']]
+],
+de:[
+['der, die, das','Ogni sostantivo ha un genere: maschile (der), femminile (die), neutro (das). Imparalo sempre insieme all\'articolo. Tutti i sostantivi si scrivono con la maiuscola.',['der Tisch, die Lampe, das Buch|il tavolo, la lampada, il libro','Die Sonne scheint.|Il sole splende.']],
+['sein e haben','sein: ich bin, du bist, er ist, wir sind, ihr seid, sie sind. haben: ich habe, du hast, er hat, wir haben, ihr habt, sie haben.',['Ich bin müde.|Sono stanco.','Du hast recht.|Hai ragione.','Wir sind Freunde.|Siamo amici.']],
+['Il verbo in seconda posizione','Nella frase principale il verbo coniugato sta sempre al secondo posto. Se la frase inizia con un complemento, il soggetto va dopo il verbo.',['Heute gehe ich ins Kino.|Oggi vado al cinema.','Am Montag arbeite ich.|Lunedì lavoro.']]
+]},
+A2:{
+en:[
+['Past simple','Verbi regolari in -ed (worked, visited); molti irregolari vanno imparati a memoria (go → went, see → saw). Domande e negazioni con did + infinito.',['I visited London last year.|Ho visitato Londra l\'anno scorso.','We went to the beach.|Siamo andati in spiaggia.','Did you see the film?|Hai visto il film?']],
+['Present continuous','Per azioni in corso in questo momento: am / is / are + verbo in -ing.',['I\'m reading a book.|Sto leggendo un libro.','It\'s raining.|Sta piovendo.']],
+['Comparativi e superlativi','Aggettivi brevi: -er / the -est (bigger, the biggest). Aggettivi lunghi: more / the most. Irregolari: good → better → the best.',['London is bigger than Rome.|Londra è più grande di Roma.','It\'s the most beautiful city.|È la città più bella.','This is the best pizza.|Questa è la pizza migliore.']]
+],
+fr:[
+['Passé composé','avoir o être + participio passato. Con être (verbi di movimento e riflessivi) il participio concorda con il soggetto.',['J\'ai mangé une pizza.|Ho mangiato una pizza.','Elle est partie hier.|È partita ieri.','Nous nous sommes levés tôt.|Ci siamo alzati presto.']],
+['Futur proche','aller + infinito, per un futuro vicino o un\'intenzione.',['Je vais partir demain.|Domani parto.','Il va pleuvoir.|Sta per piovere.']],
+['Pronomi complemento le, la, les, lui, leur','Si mettono prima del verbo. le / la / les per il complemento diretto, lui / leur per quello indiretto (a lui, a lei, a loro).',['Je le vois.|Lo vedo.','Tu la connais ?|La conosci?','Je lui parle.|Gli parlo.']]
+],
+de:[
+['Perfekt','haben o sein + participio (ge…t / ge…en) in fondo alla frase. sein con i verbi di movimento e di cambiamento di stato.',['Ich habe Pizza gegessen.|Ho mangiato la pizza.','Wir sind nach Berlin gefahren.|Siamo andati a Berlino.']],
+['Accusativo','Il complemento oggetto va in accusativo. Cambia solo il maschile: der → den, ein → einen, kein → keinen.',['Ich habe einen Bruder.|Ho un fratello.','Ich sehe den Mann.|Vedo l\'uomo.']],
+['Verbi separabili','Prefissi come auf-, an-, ab-, ein-, mit- si staccano e vanno in fondo alla frase principale.',['Ich stehe um sieben Uhr auf.|Mi alzo alle sette.','Der Zug fährt um acht ab.|Il treno parte alle otto.']]
+]},
+B1:{
+en:[
+['Present perfect o past simple?','Present perfect (have + participio) per esperienze e azioni legate al presente, senza un momento preciso. Past simple quando dici quando è successo.',['I\'ve been to Paris twice.|Sono stato a Parigi due volte.','I went to Paris in 2019.|Sono andato a Parigi nel 2019.','Have you ever eaten sushi?|Hai mai mangiato il sushi?']],
+['Il futuro','will per decisioni prese sul momento e previsioni; going to per intenzioni; present continuous per programmi già fissati.',['I\'ll help you.|Ti aiuto io.','I\'m going to study medicine.|Ho intenzione di studiare medicina.','I\'m meeting Anna tomorrow.|Domani vedo Anna.']],
+['Periodo ipotetico (1° e 2° tipo)','If + present, will + verbo: situazione reale. If + past, would + verbo: situazione immaginaria.',['If it rains, I\'ll stay at home.|Se piove, resto a casa.','If I had more time, I would travel.|Se avessi più tempo, viaggerei.']]
+],
+fr:[
+['Imparfait o passé composé?','L\'imparfait descrive situazioni, abitudini e azioni in corso; il passé composé racconta azioni concluse e puntuali.',['Il faisait beau quand je suis sorti.|Faceva bel tempo quando sono uscito.','Quand j\'étais petit, je jouais au foot.|Da piccolo giocavo a calcio.']],
+['Futur simple','Infinito + -ai, -as, -a, -ons, -ez, -ont. Alcuni verbi hanno una radice irregolare: être → ser-, avoir → aur-, aller → ir-, faire → fer-.',['Je partirai demain.|Partirò domani.','Nous verrons.|Vedremo.','Ce sera difficile.|Sarà difficile.']],
+['I pronomi y e en','y sostituisce un luogo o «à + cosa» (come «ci»); en sostituisce una quantità o «de + cosa» (come «ne»).',['J\'y vais.|Ci vado.','J\'en veux deux.|Ne voglio due.','Tu en as besoin ?|Ne hai bisogno?']]
+],
+de:[
+['Il dativo','dem / der / dem / den (+n al plurale). Si usa per il complemento di termine e dopo mit, bei, von, zu, aus, nach, seit.',['Ich fahre mit dem Bus.|Vado in autobus.','Ich gebe der Frau das Buch.|Do il libro alla donna.']],
+['Frasi secondarie','Dopo weil, dass, wenn, ob, als il verbo coniugato va in fondo alla frase.',['Ich bleibe zu Hause, weil ich krank bin.|Resto a casa perché sono malato.','Ich weiß, dass du recht hast.|So che hai ragione.']],
+['Präteritum di sein, haben e dei modali','Nel parlato si usano soprattutto queste forme al passato: war, hatte, musste, konnte, wollte.',['Ich war gestern müde.|Ieri ero stanco.','Wir hatten keine Zeit.|Non avevamo tempo.','Ich musste arbeiten.|Dovevo lavorare.']]
+]},
+B2:{
+en:[
+['La forma passiva','be + participio passato. Si usa quando conta l\'azione più di chi la compie; l\'agente si introduce con by.',['The bridge was built in 1890.|Il ponte fu costruito nel 1890.','The results will be published tomorrow.|I risultati saranno pubblicati domani.']],
+['Periodo ipotetico del 3° tipo e wish','If + past perfect, would have + participio per il passato irreale. I wish + past per desideri sul presente.',['If I had studied, I would have passed.|Se avessi studiato, sarei stato promosso.','I wish I had more time.|Vorrei avere più tempo.']],
+['Discorso indiretto','I tempi «arretrano» di un passo: present → past, past → past perfect, will → would.',['She said she was tired.|Ha detto che era stanca.','He asked me where I lived.|Mi ha chiesto dove abitavo.']]
+],
+fr:[
+['Il congiuntivo presente','Dopo il faut que, vouloir que, bien que, pour que e dopo espressioni di emozione o dubbio.',['Il faut que tu viennes.|Bisogna che tu venga.','Je veux qu\'il soit heureux.|Voglio che sia felice.']],
+['Condizionale e periodo ipotetico','Si + imparfait → conditionnel présent. Mai il condizionale subito dopo si.',['Si j\'avais le temps, je voyagerais.|Se avessi tempo, viaggerei.','Tu pourrais m\'aider ?|Potresti aiutarmi?']],
+['Pronomi relativi qui, que, dont, où','qui = soggetto, que = oggetto, dont = «di cui», où = luogo o tempo.',['Le livre dont je parle.|Il libro di cui parlo.','La ville où je suis né.|La città dove sono nato.']]
+],
+de:[
+['Konjunktiv II','würde + infinito, oppure le forme hätte, wäre, könnte, müsste. Per desideri, ipotesi e richieste cortesi.',['Ich würde gern reisen.|Mi piacerebbe viaggiare.','Wenn ich Zeit hätte, käme ich mit.|Se avessi tempo, verrei anch\'io.']],
+['Il passivo con werden','werden + participio. Al passato: wurde + participio.',['Das Haus wird renoviert.|La casa viene ristrutturata.','Das Buch wurde 1950 geschrieben.|Il libro fu scritto nel 1950.']],
+['Genitivo','Indica possesso (des / der / des / der) e segue wegen, trotz, während.',['das Auto meines Vaters|la macchina di mio padre','Wegen des Regens bleiben wir hier.|A causa della pioggia restiamo qui.']]
+]},
+C1:{
+en:[
+['Inversione enfatica','Dopo espressioni negative o restrittive a inizio frase (never, rarely, not only, hardly) soggetto e ausiliare si invertono.',['Never have I seen such chaos.|Non ho mai visto un tale caos.','Not only did he lie, but he also stole.|Non solo ha mentito, ma ha anche rubato.']],
+['Frasi scisse','Mettono in evidenza un elemento: What… is…, It was… who/that…',['What I need is a holiday.|Quello di cui ho bisogno è una vacanza.','It was Maria who called.|È stata Maria a chiamare.']],
+['Modali al passato','must have (sicuramente), can\'t have (impossibile), should have (avresti dovuto) + participio.',['He must have forgotten.|Deve essersene dimenticato.','You should have told me.|Avresti dovuto dirmelo.']]
+],
+fr:[
+['Congiuntivo passato','avoir / être al congiuntivo + participio, per un\'azione anteriore.',['Je suis content que tu sois venu.|Sono contento che tu sia venuto.','Bien qu\'il ait échoué, il continue.|Sebbene abbia fallito, continua.']],
+['Participio presente e gerundio','Il gerundio (en + -ant) esprime simultaneità o modo; il participio presente sostituisce una relativa o una causale.',['En lisant, on apprend.|Leggendo si impara.','Ne sachant pas quoi dire, il s\'est tu.|Non sapendo cosa dire, ha taciuto.']],
+['Messa in rilievo','C\'est … qui / que, Ce qui … c\'est per enfatizzare.',['C\'est lui qui a raison.|È lui ad avere ragione.','Ce qui m\'étonne, c\'est son calme.|Ciò che mi stupisce è la sua calma.']]
+],
+de:[
+['Konjunktiv I','Si usa nel discorso indiretto, soprattutto nei giornali, per riportare parole altrui senza prenderne la responsabilità.',['Er sagte, er sei krank.|Disse che era malato.','Sie behauptet, sie habe nichts gewusst.|Afferma di non aver saputo nulla.']],
+['Attributi participiali','Un participio con i suoi complementi può stare tra articolo e sostantivo, come un aggettivo esteso.',['das gestern gekaufte Buch|il libro comprato ieri','die stark steigenden Preise|i prezzi in forte aumento']],
+['Stile nominale','Nella lingua formale molti verbi diventano sostantivi.',['nach der Prüfung der Unterlagen|dopo l\'esame dei documenti','zur Verbesserung der Lage|per migliorare la situazione']]
+]},
+C2:{
+en:[
+['Congiuntivo e forme formali','Dopo essential, insist, suggest si usa l\'infinito senza to (be, go). Were + soggetto sostituisce if nel registro alto.',['It is essential that he be informed.|È essenziale che venga informato.','Were I to accept, I would need more time.|Se dovessi accettare, avrei bisogno di più tempo.']],
+['Phrasal verbs idiomatici','Il significato spesso non si deduce dalle singole parole: vanno imparati in contesto.',['The plan fell through.|Il piano è andato in fumo.','She came up with a solution.|Ha trovato una soluzione.','I can\'t put up with this noise.|Non sopporto questo rumore.']]
+],
+fr:[
+['Passé simple','Tempo della narrazione letteraria: va soprattutto riconosciuto nella lettura.',['Il entra et s\'assit.|Entrò e si sedette.','Elle fut surprise.|Fu sorpresa.']],
+['Ne espletivo e registro sostenuto','Dopo craindre que, avant que, à moins que si aggiunge un ne che non nega nulla.',['Je crains qu\'il ne soit trop tard.|Temo che sia troppo tardi.','Partons avant qu\'il ne pleuve.|Partiamo prima che piova.']]
+],
+de:[
+['Funktionsverbgefüge','Verbo «di supporto» + sostantivo, tipico della lingua formale.',['eine Entscheidung treffen|prendere una decisione','zur Verfügung stellen|mettere a disposizione','in Frage kommen|entrare in considerazione']],
+['Particelle modali','doch, ja, mal, halt, eben non si traducono alla lettera ma danno il tono alla frase.',['Komm doch mit!|Ma dai, vieni anche tu!','Das ist ja interessant!|Ma che interessante!','Das ist halt so.|È così e basta.']]
+]}
+};
+
+</script>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s),main=$('#main');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LANG={en:{n:'Inglese',loc:'en-GB',chars:[],ex:'weather'},fr:{n:'Francese',loc:'fr-FR',chars:['é','è','ê','ë','à','â','ç','î','ï','ô','û','ù','œ'],ex:'météo'},de:{n:'Tedesco',loc:'de-DE',chars:['ä','ö','ü','ß','Ä','Ö','Ü'],ex:'Wetter'}};
+const LV={A1:'Base',A2:'Elementare',B1:'Intermedio',B2:'Intermedio superiore',C1:'Avanzato',C2:'Padronanza'};
+const LVK=Object.keys(LV);
+const INT=[0,1,2,4,7,15];
+const SAMPLE={en:'Hello, how are you today?',fr:'Bonjour, comment allez-vous ?',de:'Hallo, wie geht es Ihnen?',it:'Ciao, come stai?'};
+const MEM=['Appena viste','Da consolidare','In crescita','Buone','Solide','Memorizzate'];
+
+/* contenuti */
+const UN=[],cnt={};
+U.forEach((u,i)=>{cnt[u.l]=(cnt[u.l]||0)+1;const id=u.l.toLowerCase()+'-'+cnt[u.l];
+ const parse=(s,k)=>s.trim().split('\n').map(r=>r.trim()).filter(Boolean).map(r=>{const f=r.split('|');return{id:id+':'+f[0],it:f[0],en:f[1],fr:f[2],de:f[3],k,u:i}});
+ UN.push({l:u.l,t:u.t,id,i,items:[...parse(u.w,'w'),...parse(u.p,'p')]})});
+const ALL=UN.flatMap(u=>u.items),BY=new Map(ALL.map(x=>[x.id,x]));
+
+/* testo */
+const alts=s=>String(s).split('/').map(x=>x.trim()).filter(Boolean);
+const first=s=>alts(s)[0]||'';
+const show=s=>alts(s).join(' / ');
+const clean=s=>first(s).replace(/\([^)]*\)/g,' ').replace(/\s+/g,' ').trim();
+const deacc=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/ß/g,'ss').replace(/œ/g,'oe').replace(/æ/g,'ae');
+const norm=s=>String(s).toLowerCase().replace(/\([^)]*\)/g,' ').replace(/[’‘`´]/g,"'").replace(/[.,!?¿¡;:«»"“”„…–—-]/g,' ').replace(/\s+/g,' ').trim();
+const toks=s=>clean(s).replace(/[.,!?¿¡;:«»"“”„…]/g,' ').split(/\s+/).filter(Boolean);
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=a=>a[Math.random()*a.length|0];
+function lev(a,b){const m=a.length,n=b.length;if(!m)return n;if(!n)return m;let p=[...Array(n+1).keys()];for(let i=1;i<=m;i++){const c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[n]}
+const ARTS=new Set('the a an le la les un une des du der die das den dem ein eine einen einem einer'.split(' '));
+function judge(inp,ans){const i=norm(inp);let best=['no',''];
+ const up=(r,m)=>{const o={no:0,near:1};if(o[r]>o[best[0]]||(r===best[0]&&!best[1]))best=[r,m]};
+ for(const a0 of alts(ans)){const a=norm(a0),vs=[a];if(a.startsWith('to '))vs.push(a.slice(3));
+  for(const v of vs){if(v===i)return['ok',''];
+   const dv=deacc(v),di=deacc(i);
+   if(dv===di){up('near','Attenzione ad accenti e caratteri speciali.');continue}
+   const vt=v.split(' '),ut=i.split(' ');
+   if(/^[ld]'/.test(v)&&deacc(v.slice(2))===di){up('near','Ricorda l\'articolo.');continue}
+   if(vt.length>1&&ARTS.has(vt[0])){const rest=deacc(vt.slice(1).join(' '));
+    if(di===rest){up('near','Ricorda l\'articolo.');continue}
+    if(ut.length>1&&ARTS.has(ut[0])&&ut[0]!==vt[0]&&deacc(ut.slice(1).join(' '))===rest){up('no','Articolo sbagliato.');continue}}
+   const tol=v.length<5?0:v.length<13?1:2;
+   if(lev(dv,di)<=tol)up('near','Piccolo errore di ortografia.')}}
+ return best}
+
+/* salvataggio */
+const KEY='poliglotta.v1';
+const DEF=()=>({lang:'en',r:{},xp:0,st:{d:0,n:0},xd:{d:0,x:0},set:{rate:1,auto:true,tr:false,goal:50,voice:{}}});
+let P=DEF();
+function adopt(s){if(!s||typeof s!=='object'||typeof s.r!=='object')return false;const d=DEF();P=Object.assign(d,s);P.set=Object.assign(DEF().set,s.set||{});P.set.voice=Object.assign({},P.set.voice||{});if(!LANG[P.lang])P.lang='en';return true}
+try{adopt(JSON.parse(localStorage.getItem(KEY)||'null'))}catch(e){}
+let warned=false;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){if(!warned){warned=true;toast('Attenzione: questo browser non permette di salvare i progressi')}}};
+const today=()=>{const t=new Date();return Math.round(Date.UTC(t.getFullYear(),t.getMonth(),t.getDate())/864e5)};
+const rk=id=>P.lang+'|'+id,rec=id=>P.r[rk(id)],box=id=>(rec(id)||[0])[0];
+const streak=()=>P.st.d>=today()-1?P.st.n:0;
+const xpToday=()=>P.xd.d===today()?P.xd.x:0;
+function addXP(x){const t=today();P.xp+=x;if(P.xd.d!==t)P.xd={d:t,x:0};P.xd.x+=x;if(P.st.d!==t){P.st.n=P.st.d===t-1?P.st.n+1:1;P.st.d=t}}
+function grade(it,res){const k=rk(it.id);let[b,,n]=P.r[k]||[0,0,0];n++;
+ if(res==='ok')b=Math.min(5,b+1);else if(res==='no')b=Math.max(0,b-2);
+ P.r[k]=[b,today()+(res==='ok'?INT[b]:res==='near'?1:0),n];addXP(res==='ok'?10:res==='near'?5:1);save()}
+function introduce(it){const k=rk(it.id);if(!P.r[k]){P.r[k]=[0,today(),0];addXP(2);save()}}
+const uPct=u=>Math.round(u.items.reduce((s,x)=>s+box(x.id),0)/(u.items.length*5)*100);
+const dueList=()=>{const t=today(),p=P.lang+'|';return Object.keys(P.r).filter(k=>k.startsWith(p)&&P.r[k][1]<=t&&BY.has(k.slice(p.length))).map(k=>BY.get(k.slice(p.length))).sort((a,b)=>rec(a.id)[1]-rec(b.id)[1]||rec(a.id)[0]-rec(b.id)[0])};
+const nextUnit=()=>UN.find(u=>uPct(u)<70)||UN[UN.length-1];
+
+/* voce */
+const SY='speechSynthesis' in window?window.speechSynthesis:null;
+let VO=[];
+const vl=l=>VO.filter(v=>(v.lang||'').toLowerCase().replace('_','-').startsWith(l));
+function getV(){const n=VO.length;try{VO=SY?SY.getVoices():[]}catch(e){VO=[]}if(VO.length!==n){if(S.v==='set')render();else vwarn()}}
+function voice(l){const vs=vl(l);if(!vs.length)return null;const u=P.set.voice[l],f=u&&vs.find(v=>v.voiceURI===u);if(f)return f;
+ const loc=(l==='it'?'it-IT':LANG[l].loc).toLowerCase();
+ const sc=v=>((v.lang||'').toLowerCase().replace('_','-')===loc?4:0)+(v.localService?2:0)+(v.default?1:0);
+ return vs.slice().sort((a,b)=>sc(b)-sc(a))[0]}
+const hasVoice=l=>!SY?false:VO.length?vl(l).length>0:true;
+function say(t,l,slow,end){
+ if(!SY){toast('La sintesi vocale non è disponibile in questo browser');end&&end();return}
+ const u=new SpeechSynthesisUtterance(clean(t)),v=voice(l);
+ u.lang=v?v.lang:(l==='it'?'it-IT':LANG[l].loc);if(v)u.voice=v;
+ u.rate=Math.max(.3,Math.min(2,P.set.rate*(slow?.62:1)));
+ if(end){let done=false;const f=()=>{if(!done){done=true;end()}};u.onend=f;u.onerror=f}
+ const go=()=>{try{SY.speak(u)}catch(e){}};
+ if(SY.speaking||SY.pending){SY.cancel();setTimeout(go,90)}else go()}
+let PA=null;
+function playAll(list,tr){stopAll();const run={i:0,list};PA=run;updPA();step(run,tr)}
+function step(run,tr){if(PA!==run)return;if(run.i>=run.list.length){stopAll();return}
+ const it=run.list[run.i];hl(it.id);
+ const next=()=>setTimeout(()=>{if(PA!==run)return;run.i++;step(run,tr)},650);
+ say(it[P.lang],P.lang,false,()=>{if(PA!==run)return;if(tr)setTimeout(()=>{if(PA===run)say(it.it,'it',false,next)},300);else next()})}
+function stopAll(){const was=PA;PA=null;if(was&&SY)SY.cancel();hl(null);updPA()}
+function hl(id){$$('.row.playing').forEach(r=>r.classList.remove('playing'));if(!id)return;const r=document.querySelector('.row[data-id="'+CSS.escape(id)+'"]');if(r){r.classList.add('playing');r.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}}
+function updPA(){const b=$('#pab');if(b)b.textContent=PA?'Ferma':'Ascolta tutto'}
+
+/* interfaccia */
+let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2800)}
+const IC={
+ spk:'<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.6 6a8.6 8.6 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+ play:'<svg viewBox="0 0 24 24" width="40" height="40" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3z" fill="currentColor"/><path d="M15 8.5a5 5 0 0 1 0 7M17.8 5.8a8.8 8.8 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+ x:'<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>'};
+const spk=(t,l)=>`<button class="spk" data-a="say" data-l="${l}" data-t="${esc(t)}" aria-label="Ascolta">${IC.spk}</button><button class="spk slow" data-a="say" data-s="1" data-l="${l}" data-t="${esc(t)}" aria-label="Ascolta lentamente">lento</button>`;
+const dots=b=>`<span class="dots" title="Memoria ${b}/5">${[1,2,3,4,5].map(i=>`<i class="${i<=b?'f':''}"></i>`).join('')}</span>`;
+const row=(x,tag)=>{const L=P.lang;return `<div class="row" data-id="${esc(x.id)}"><div><div class="tg" lang="${L}">${esc(show(x[L]))}</div><div class="it">${esc(x.it)}</div></div><div class="ra">${tag?`<button class="tagb" data-a="unit" data-u="${x.u}">${UN[x.u].l} · ${esc(UN[x.u].t)}</button>`:''}${dots(box(x.id))}${spk(x[L],L)}</div></div>`};
+const ln=()=>LANG[P.lang].n.toLowerCase();
+
+const S={v:'home',u:0,g:'',q:''};
+let LS=null,CS=null;
+function go(v,o){stopAll();Object.assign(S,o||{});S.v=v;render();window.scrollTo(0,0)}
+function render(){document.body.className=P.lang+(S.v==='lesson'||S.v==='cards'?' focus':'');hdr();
+ ({home:vHome,unit:vUnit,lesson:vLesson,cards:vCards,review:vReview,dict:vDict,gram:vGram,set:vSet}[S.v]||vHome)()}
+function hdr(){$$('.lt').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===P.lang));
+ const tv=['unit','lesson','cards'].includes(S.v)?'home':S.v;
+ $$('.tab').forEach(b=>b.dataset.v===tv?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
+ stats();const m=$('meta[name=theme-color]');if(m)m.setAttribute('content',{en:'#c8102e',fr:'#1f47d6',de:'#f4c300'}[P.lang])}
+function stats(){const s=streak(),d=dueList().length,b=$('#s-due');$('#s-st').textContent=s+(s===1?' giorno di fila':' giorni di fila');$('#s-xp').textContent=P.xp+' XP';b.textContent=d;b.hidden=!d}
+function vwarn(){const w=$('#vwarn');if(!w)return;
+ w.innerHTML=!SY?'Questo browser non supporta la sintesi vocale: prova con Chrome, Edge o Safari.':(VO.length&&!vl(P.lang).length)?`Non trovo una voce in ${ln()} su questo dispositivo. <button data-a="nav" data-v="set">Scopri come installarla</button>`:''}
+
+function vHome(){const u=nextUnit(),p=uPct(u),due=dueList().length,L=P.lang,li=LVK.indexOf(u.l);
+ const pool=ALL.filter(x=>x.k==='w'&&LVK.indexOf(UN[x.u].l)<=li),w=pool[(today()*7+L.charCodeAt(0)*13)%pool.length];
+ const g=Math.min(100,Math.round(xpToday()/P.set.goal*100));
+ main.innerHTML=`<section class="band"><div class="wrap hero">
+ <div><p class="kick">${LANG[L].n} · ${u.l} ${LV[u.l]}</p><h1>${esc(u.t)}</h1>
+  <p class="sub">${p?`Hai consolidato il ${p}% di questa unità.`:'Nuova unità da ascoltare, ripetere e mettere alla prova.'} ${u.items.filter(x=>x.k==='w').length} parole e ${u.items.filter(x=>x.k==='p').length} frasi.</p>
+  <span class="bar on" style="max-width:460px"><i style="width:${p}%"></i></span>
+  <div class="acts"><button class="btn inv" data-a="lesson" data-u="${u.i}">${p?'Continua la lezione':'Inizia la lezione'}</button><button class="btn ghost" data-a="review">Ripasso${due?' · '+due:''}</button><button class="btn ghost" data-a="unit" data-u="${u.i}">Apri l'unità</button></div>
+  <div class="goal"><span>Obiettivo di oggi</span><span class="bar on"><i style="width:${g}%"></i></span><span>${xpToday()} / ${P.set.goal} XP</span></div></div>
+ <div class="wotd"><p class="lab">Parola del giorno</p><p class="big" lang="${L}">${esc(show(w[L]))}</p><p class="itx">${esc(w.it)}</p><div class="spkrow">${spk(w[L],L)}<button class="tagb" data-a="unit" data-u="${w.u}">${UN[w.u].l} · ${esc(UN[w.u].t)}</button></div><p class="vw" id="vwarn"></p></div>
+ </div></section>
+ <section class="wrap sec"><h2>Il tuo percorso</h2>${LVK.map(l=>{const us=UN.filter(x=>x.l===l),lp=Math.round(us.reduce((s,x)=>s+uPct(x),0)/us.length);
+  return `<div class="lvl"><div class="lvh"><b>${l}</b><span>${LV[l]}</span><em>${lp}% completato</em></div><div class="units">${us.map(x=>{const q=uPct(x);return `<button class="uc${x===u?' cur':''}" data-a="unit" data-u="${x.i}"><span class="t">${esc(x.t)}</span><span class="m">${x.items.length} elementi · ${q}%</span><span class="bar"><i style="width:${q}%"></i></span></button>`}).join('')}</div></div>`}).join('')}</section>`;
+ vwarn()}
+
+const MODES=[['mix','Lezione','Parole nuove e un mix di esercizi'],['cards','Schede','Gira le carte e valuta te stesso'],['quiz','Quiz','Scelta multipla nei due sensi'],['listen','Ascolto','Ascolta e riconosci'],['write','Scrittura','Scrivi la traduzione'],['dett','Dettato','Ascolta e scrivi ciò che senti'],['build','Componi','Riordina le parole della frase']];
+function vUnit(){const u=UN[S.u],L=P.lang,p=uPct(u),ws=u.items.filter(x=>x.k==='w'),ps=u.items.filter(x=>x.k==='p'),hv=hasVoice(L);
+ const ok=m=>m==='build'?ps.some(x=>toks(x[L]).length>=3):(m==='listen'||m==='dett')?hv:true;
+ main.innerHTML=`<section class="wrap sec"><button class="back" data-a="nav" data-v="home">← Percorso</button>
+ <div class="uhead"><div><p class="lvtag">${u.l} · ${LV[u.l]} · ${LANG[L].n}</p><h1>${esc(u.t)}</h1></div><div class="upct"><b>${p}%</b><span class="bar"><i style="width:${p}%"></i></span></div></div>
+ <div class="modes">${MODES.map(([m,t,d])=>`<button class="mode${m==='mix'?' pri':''}" data-a="${m==='cards'?'cards':'lesson'}" data-m="${m}" data-u="${u.i}"${ok(m)?'':' disabled'}><b>${t}</b><span>${d}</span></button>`).join('')}</div>
+ <div class="listhead"><h2>Parole e frasi</h2><div class="pa"><label class="chk"><input type="checkbox" id="tr"${P.set.tr?' checked':''}> con traduzione italiana</label><button class="btn sec" data-a="playall" id="pab">Ascolta tutto</button></div></div>
+ <h3>Parole · ${ws.length}</h3><div class="list">${ws.map(x=>row(x)).join('')}</div>
+ <h3>Frasi · ${ps.length}</h3><div class="list">${ps.map(x=>row(x)).join('')}</div>
+ <div class="unav">${u.i>0?`<button class="btn sec" data-a="unit" data-u="${u.i-1}">← ${esc(UN[u.i-1].t)}</button>`:'<span></span>'}${u.i<UN.length-1?`<button class="btn sec" data-a="unit" data-u="${u.i+1}">${esc(UN[u.i+1].t)} →</button>`:''}</div></section>`}
+
+/* lezione */
+function mkEx(it,mode){const L=P.lang,b=box(it.id),ph=it.k==='p'&&toks(it[L]).length>=3,hv=hasVoice(L);let t;
+ if(mode==='quiz')t=pick(['t2i','i2t']);else if(mode==='write')t='write';else if(mode==='listen')t='lmc';else if(mode==='dett')t='dett';else if(mode==='build')t='build';
+ else t=b<=0?'t2i':b===1?pick(['i2t','lmc']):b===2?(ph?'build':pick(['write','i2t'])):b===3?(ph?pick(['build','dett']):pick(['write','lmc'])):pick(['write','dett']);
+ if(!hv&&t==='lmc')t='i2t';if(!hv&&t==='dett')t='write';
+ return{t,it}}
+function startLesson(src,mode,title,back){const L=P.lang;let pool=src.slice();
+ if(mode==='build')pool=pool.filter(x=>x.k==='p'&&toks(x[L]).length>=3);
+ if(!pool.length){toast('Nessun elemento disponibile per questo esercizio');return}
+ const r=x=>rec(x.id),fresh=pool.filter(x=>!r(x)),seen=shuffle(pool.filter(x=>r(x))).sort((a,b)=>r(a)[0]-r(b)[0]||r(a)[1]-r(b)[1]);
+ let q=[];
+ if(mode==='mix'){const nn=Math.min(fresh.length,seen.length>=5?3:5);let sel=[...fresh.slice(0,nn),...seen.slice(0,8-nn)];if(sel.length<8)sel=sel.concat(fresh.slice(nn,nn+8-sel.length));
+  sel.filter(x=>!r(x)).forEach(x=>q.push({t:'intro',it:x}));q=q.concat(shuffle(sel).map(x=>mkEx(x,'mix')))}
+ else if(mode==='review')q=shuffle(pool.slice(0,12)).map(x=>mkEx(x,'mix'));
+ else q=shuffle(shuffle(pool).sort((a,b)=>box(a.id)-box(b.id)).slice(0,10)).map(x=>mkEx(x,mode));
+ LS={q,i:0,ok:0,n:0,xp0:P.xp,title,back,mode,src,res:new Map(),done:false};go('lesson')}
+function opts(e){if(e.opts)return e.opts;const it=e.it,f=e.t==='t2i'?'it':P.lang,same=x=>x.id!==it.id&&x.k===it.k;
+ const seen=new Set([norm(first(it[f]))]),out=[];
+ for(const x of [...shuffle(UN[it.u].items.filter(same)),...shuffle(ALL.filter(y=>same(y)&&UN[y.u].l===UN[it.u].l)),...shuffle(ALL.filter(same))]){const n=norm(first(x[f]));if(seen.has(n))continue;seen.add(n);out.push(x);if(out.length===3)break}
+ return e.opts=shuffle([it,...out])}
+const optsH=(e,f)=>`<div class="opts">${opts(e).map((x,i)=>`<button class="opt" data-a="pick" data-i="${i}"${f==='it'?'':` lang="${P.lang}"`}><kbd>${i+1}</kbd><span>${esc(f==='it'?x.it:first(x[f]))}</span></button>`).join('')}</div>`;
+const inpH=()=>`<input id="ans" class="ans" lang="${P.lang}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="Scrivi in ${ln()}…" aria-label="La tua risposta">${LANG[P.lang].chars.length?`<div class="chars">${LANG[P.lang].chars.map(c=>`<button data-a="ch" data-c="${c}" tabindex="-1" lang="${P.lang}">${c}</button>`).join('')}</div>`:''}`;
+const bigPlay=(t,l)=>`<button class="bigp" data-a="say" data-l="${l}" data-t="${esc(t)}" aria-label="Riascolta">${IC.play}</button><button class="spk slow" data-a="say" data-s="1" data-l="${l}" data-t="${esc(t)}" aria-label="Riascolta lentamente">lento</button>`;
+function buildH(e){const L=P.lang;
+ if(!e.tk){const o=toks(e.it[L]);let s=o;for(let k=0;k<6&&s.join(' ')===o.join(' ');k++)s=shuffle(o);e.tk=s;e.sel=[]}
+ return `<div class="build"><div class="slot" id="slot">${e.sel.length?e.sel.map((ti,k)=>`<button class="tok" data-a="untok" data-k="${k}" lang="${L}">${esc(e.tk[ti])}</button>`).join(''):'<span class="ph">Tocca le parole nell\'ordine giusto</span>'}</div><div class="bank">${e.tk.map((w,ti)=>{const u=e.sel.includes(ti);return `<button class="tok${u?' used':''}" data-a="tok" data-ti="${ti}" lang="${L}"${u?' disabled':''}>${esc(w)}</button>`}).join('')}</div></div>`}
+function vLesson(){if(!LS){go('home');return}const e=LS.q[LS.i];if(!e){vEnd();return}
+ const L=P.lang,it=e.it,tot=LS.q.length,T=esc(show(it[L]));let b='';
+ if(e.t==='intro'){introduce(it);b=`<p class="q">${it.k==='w'?'Nuova parola':'Nuova frase'}</p><div class="intro"><p class="prompt" lang="${L}">${T}</p><p class="itx">${esc(it.it)}</p><div class="spkrow">${spk(it[L],L)}</div></div>`}
+ else if(e.t==='t2i')b=`<p class="q">Cosa significa?</p><div class="prompt"><span lang="${L}">${T}</span>${spk(it[L],L)}</div>${optsH(e,'it')}`;
+ else if(e.t==='i2t')b=`<p class="q">Come si dice in ${ln()}?</p><p class="prompt">${esc(it.it)}</p>${optsH(e,L)}`;
+ else if(e.t==='lmc')b=`<p class="q">Ascolta e scegli che cosa hai sentito</p><div class="play">${bigPlay(it[L],L)}</div>${optsH(e,L)}`;
+ else if(e.t==='write')b=`<p class="q">Traduci in ${ln()}</p><p class="prompt">${esc(it.it)}</p>${inpH()}`;
+ else if(e.t==='dett')b=`<p class="q">Ascolta e scrivi che cosa senti</p><div class="play">${bigPlay(it[L],L)}</div>${inpH()}`;
+ else b=`<p class="q">Componi la frase in ${ln()}</p><p class="prompt sm">${esc(it.it)}</p>${buildH(e)}`;
+ const typed=['write','dett','build'].includes(e.t);
+ main.innerHTML=`<section class="lesson"><div class="lbar"><button class="x" data-a="quit" aria-label="Esci dalla lezione">${IC.x}</button><span class="bar"><i style="width:${Math.round(LS.i/tot*100)}%"></i></span><span class="cnt">${LS.i+1} / ${tot}</span></div>
+ <div id="ex">${b}</div><div class="fb" id="fb">${e.t==='intro'?'<button class="btn pri wide" data-a="next" id="nextb">Continua</button>':typed?'<button class="btn pri wide" data-a="check">Controlla</button><button class="btn link" data-a="skip">Non lo so</button>':''}</div></section>`;
+ if(e.t==='lmc'||e.t==='dett'||(P.set.auto&&(e.t==='intro'||e.t==='t2i')))say(it[L],L);
+ const a=$('#ans');if(a&&matchMedia('(pointer:fine)').matches)a.focus()}
+function answer(res,info){const e=LS.q[LS.i];if(LS.done||!e)return;LS.done=true;const it=e.it,L=P.lang;
+ if(!e.retry){LS.n++;if(res!=='no')LS.ok++;grade(it,res);LS.res.set(it.id,res);if(res==='no')LS.q.push({t:e.t==='build'||e.t==='dett'||e.t==='write'?e.t:'i2t',it,retry:true})}
+ $$('#ex input,#ex .tok,#ex .chars button').forEach(x=>x.disabled=true);
+ const fb=$('#fb'),msg=res==='ok'?pick(['Esatto!','Perfetto!','Ottimo!','Giusto!']):res==='near'?'Quasi giusto':'Non proprio';
+ fb.className='fb '+res;
+ fb.innerHTML=`<div class="fbt" role="status"><b>${msg}</b>${info?`<span>${esc(info)}</span>`:''}</div><div class="fba"><div><div class="tg" lang="${L}">${esc(show(it[L]))}</div><div class="it">${esc(it.it)}</div></div><div class="ra">${spk(it[L],L)}</div></div><button class="btn pri wide" data-a="next" id="nextb">Continua</button>`;
+ if(P.set.auto&&(res!=='ok'||!['t2i','lmc'].includes(e.t)))say(it[L],L);
+ stats();if(matchMedia('(pointer:fine)').matches)$('#nextb').focus({preventScroll:true})}
+function vEnd(){const L=P.lang,xp=P.xp-LS.xp0,acc=LS.n?Math.round(LS.ok/LS.n*100):100,items=[...new Set(LS.q.map(e=>e.it))];
+ main.innerHTML=`<section class="lesson end"><h1>Lezione completata</h1><p class="lead">${esc(LS.title)} · ${LANG[L].n}</p>
+ <div class="kpis"><div><b>${acc}%</b><span>risposte corrette</span></div><div><b>+${xp}</b><span>punti esperienza</span></div><div><b>${streak()}</b><span>${streak()===1?'giorno':'giorni'} di fila</span></div></div>
+ <div class="list">${items.map(x=>{const r=LS.res.get(x.id)||'new';return `<div class="row"><div><div class="tg" lang="${L}">${esc(show(x[L]))}</div><div class="it">${esc(x.it)}</div></div><div class="ra"><span class="res ${r}">${{ok:'Giusta',near:'Quasi',no:'Da rivedere',new:'Nuova'}[r]}</span>${spk(x[L],L)}</div></div>`}).join('')}</div>
+ <div class="acts"><button class="btn pri" data-a="again">Un'altra lezione</button><button class="btn sec" data-a="leave">${LS.back==='unit'?'Torna all\'unità':'Torna al percorso'}</button></div></section>`}
+
+/* schede */
+function startCards(u){CS={items:UN[u].items.slice(),i:0,flip:false,front:CS?CS.front:'t',u};S.u=u;go('cards')}
+function vCards(){if(!CS){go('home');return}const L=P.lang,x=CS.items[CS.i],n=CS.items.length,fr=CS.front==='t';
+ main.innerHTML=`<section class="lesson"><div class="lbar"><button class="x" data-a="leave2" aria-label="Chiudi le schede">${IC.x}</button><span class="bar"><i style="width:${Math.round((CS.i+1)/n*100)}%"></i></span><span class="cnt">${CS.i+1} / ${n}</span></div>
+ <div class="seg"><button data-a="front" data-f="t" aria-pressed="${fr}">Fronte in ${ln()}</button><button data-a="front" data-f="i" aria-pressed="${!fr}">Fronte in italiano</button><button data-a="shuf">Mescola</button></div>
+ <div class="fc${CS.flip?' flip':''}" data-a="flip" role="button" tabindex="0" aria-label="Gira la carta">
+ ${CS.flip?`<p class="prompt" lang="${L}">${esc(show(x[L]))}</p><p class="itx">${esc(x.it)}</p>${dots(box(x.id))}`:fr?`<p class="prompt" lang="${L}">${esc(show(x[L]))}</p><p class="hint">Tocca per vedere la traduzione</p>`:`<p class="prompt">${esc(x.it)}</p><p class="hint">Come si dice in ${ln()}? Tocca per girare</p>`}</div>
+ <div class="spkrow c">${fr||CS.flip?spk(x[L],L):''}</div>
+ <div class="acts c">${CS.flip?'<button class="btn sec" data-a="cg" data-r="no">Da rivedere</button><button class="btn pri" data-a="cg" data-r="ok">Lo sapevo</button>':`<button class="btn sec" data-a="cprev"${CS.i?'':' disabled'}>Indietro</button><button class="btn pri" data-a="flip">Gira</button><button class="btn sec" data-a="cnext">Salta</button>`}</div></section>`;
+ if(P.set.auto&&((fr&&!CS.flip)||(!fr&&CS.flip)))say(x[L],L)}
+function cardMove(d){CS.flip=false;CS.i+=d;if(CS.i>=CS.items.length){toast('Hai finito il mazzo di schede');CS.i=0;go('unit',{u:CS.u});return}if(CS.i<0)CS.i=0;render()}
+
+/* altre viste */
+function vReview(){const d=dueList(),L=P.lang,seen=ALL.filter(x=>rec(x.id)),dist=[0,1,2,3,4,5].map(b=>seen.filter(x=>box(x.id)===b).length);
+ main.innerHTML=`<section class="wrap sec narrow"><h1>Ripasso</h1><p class="lead">${d.length?`Oggi hai <b>${d.length}</b> ${d.length===1?'elemento':'elementi'} da ripassare in ${ln()}. Ogni risposta giusta allunga l'intervallo prima della prossima ripetizione: 1, 2, 4, 7 e 15 giorni.`:seen.length?'Per oggi hai ripassato tutto. Torna domani, oppure allenati sulle parole che ricordi meno.':`Non hai ancora studiato niente in ${ln()}. Comincia una lezione dal percorso: le parole viste torneranno qui al momento giusto.`}</p>
+ <div class="acts">${d.length?'<button class="btn pri" data-a="review">Inizia il ripasso</button>':''}${seen.length?'<button class="btn sec" data-a="hard">Allenati sulle più difficili</button>':'<button class="btn pri" data-a="nav" data-v="home">Vai al percorso</button>'}</div>
+ ${seen.length?`<h2>La tua memoria · ${seen.length} elementi studiati</h2><div class="mem">${dist.map((n,b)=>`<div class="mr"><span>${MEM[b]}</span><span class="bar"><i style="width:${n/seen.length*100}%"></i></span><b>${n}</b></div>`).join('')}</div>`:''}
+ ${d.length?`<h2>Da ripassare oggi</h2><div class="list">${d.slice(0,50).map(x=>row(x,1)).join('')}</div>`:''}</section>`}
+function vDict(){main.innerHTML=`<section class="wrap sec narrow"><h1>Dizionario</h1><p class="lead">Cerca tra ${ALL.length} parole e frasi, in italiano o in ${ln()}, e ascoltane la pronuncia.</p><input id="q" class="ans" type="search" placeholder="Cerca una parola o una frase" value="${esc(S.q)}" autocomplete="off" aria-label="Cerca"><div id="res"></div></section>`;dres();if(matchMedia('(pointer:fine)').matches)$('#q').focus()}
+function dres(){const L=P.lang,q=deacc(norm(S.q)),el=$('#res');if(!el)return;
+ if(!q){el.innerHTML=`<p class="m">Prova con «casa», «${LANG[L].ex}» o con una frase intera.</p>`;return}
+ const r=ALL.filter(x=>deacc(norm(x.it)).includes(q)||deacc(norm(x[L])).includes(q));
+ el.innerHTML=r.length?`<p class="m">${r.length} ${r.length===1?'risultato':'risultati'}</p><div class="list">${r.slice(0,80).map(x=>row(x,1)).join('')}</div>`:'<p class="m">Nessun risultato.</p>'}
+function vGram(){const L=P.lang,l=S.g||nextUnit().l,notes=G[l][L];S.g=l;
+ main.innerHTML=`<section class="wrap sec narrow"><h1>Grammatica</h1><p class="lead">Le regole essenziali di ${ln()} livello per livello, con esempi da ascoltare.</p>
+ <div class="seg" role="group" aria-label="Livello">${LVK.map(k=>`<button data-a="glv" data-l="${k}" aria-pressed="${k===l}">${k} · ${LV[k]}</button>`).join('')}</div>
+ ${notes.map(([t,x,ex])=>`<article class="gn"><h2>${esc(t)}</h2><p>${esc(x)}</p><div class="list">${ex.map(s=>{const[a,b]=s.split('|');return `<div class="row"><div><div class="tg" lang="${L}">${esc(a)}</div><div class="it">${esc(b)}</div></div><div class="ra">${spk(a,L)}</div></div>`}).join('')}</div></article>`).join('')}
+ <div class="acts"><button class="btn pri" data-a="unit" data-u="${UN.findIndex(u=>u.l===l)}">Esercitati sulle unità ${l}</button></div></section>`}
+function vSet(){getV();const vo=l=>{const vs=vl(l),c=voice(l);return vs.length?vs.map(v=>`<option value="${esc(v.voiceURI)}"${c&&c.voiceURI===v.voiceURI?' selected':''}>${esc(v.name)} · ${esc(v.lang)} · ${v.localService?'offline':'online'}</option>`).join(''):`<option value="">${SY?'Nessuna voce installata':'Sintesi vocale non disponibile'}</option>`};
+ const st=l=>{const ks=Object.keys(P.r).filter(k=>k.startsWith(l+'|'));return[ks.length,ks.filter(k=>P.r[k][0]>=3).length]};
+ main.innerHTML=`<section class="wrap sec narrow"><h1>Impostazioni</h1>
+ <h2>Voci e pronuncia</h2><p class="lead">La pronuncia usa le voci installate sul dispositivo, che funzionano anche senza connessione. Scegli quelle indicate come «offline»: le voci «online» richiedono internet.</p>
+ ${['en','fr','de','it'].map(l=>`<div class="field"><label for="v-${l}">${l==='it'?'Italiano, per le traduzioni':LANG[l].n}</label><div class="fr"><select id="v-${l}" data-l="${l}"${vl(l).length?'':' disabled'}>${vo(l)}</select><button class="btn sec" data-a="say" data-l="${l}" data-t="${esc(SAMPLE[l])}">Prova</button></div></div>`).join('')}
+ <div class="field"><label for="rate">Velocità della voce: <b id="rv">${P.set.rate.toFixed(2)}×</b></label><input type="range" id="rate" min="0.5" max="1.3" step="0.05" value="${P.set.rate}"></div>
+ <label class="chk"><input type="checkbox" id="auto"${P.set.auto?' checked':''}> Pronuncia automatica di parole e risposte</label>
+ <details class="help"><summary>Come installare le voci offline</summary><ul>
+ <li><b>Android</b>: Impostazioni → cerca «Sintesi vocale» → motore di Google → icona delle impostazioni → Installa dati vocali, poi scarica inglese, francese e tedesco.</li>
+ <li><b>iPhone e iPad</b>: Impostazioni → Accessibilità → Contenuto letto ad alta voce → Voci; scarica una voce per ogni lingua. Le voci «Avanzate» sono le più naturali.</li>
+ <li><b>Windows</b>: Impostazioni → Ora e lingua → Voce → Aggiungi voci.</li>
+ <li><b>Mac</b>: Impostazioni di Sistema → Accessibilità → Contenuto letto → Voce di sistema → Gestisci voci.</li>
+ <li><b>Linux</b>: installa speech-dispatcher con espeak-ng; la voce sarà più metallica.</li>
+ <li>Dopo l'installazione chiudi e riapri l'app.</li></ul></details>
+ <h2>Obiettivo giornaliero</h2><div class="field"><select id="goal" aria-label="Obiettivo giornaliero">${[20,50,100,150].map(g=>`<option value="${g}"${P.set.goal===g?' selected':''}>${g} XP al giorno</option>`).join('')}</select></div>
+ <h2>Progressi</h2><div class="kpis">${['en','fr','de'].map(l=>{const[a,b]=st(l);return `<div><b>${b}</b><span>${LANG[l].n}: memorizzate su ${a} studiate</span></div>`}).join('')}</div>
+ <p class="m">I progressi sono salvati in questo browser, sul tuo dispositivo. Per spostarli altrove copia il backup e incollalo nell'altra installazione.</p>
+ <div class="acts"><button class="btn sec" data-a="bk">Copia backup</button><button class="btn sec" data-a="imp">Importa backup</button><button class="btn danger" data-a="reset" id="rst">Azzera i progressi</button></div><div id="bkbox"></div></section>`}
+
+/* azioni */
+const A={
+ nav:d=>go(d.v),
+ lang:d=>{if(P.lang===d.l)return;P.lang=d.l;save();LS=null;CS=null;go(['lesson','cards'].includes(S.v)?'home':S.v)},
+ unit:d=>go('unit',{u:+d.u}),
+ lesson:d=>{const u=UN[+d.u];S.u=u.i;startLesson(u.items,d.m||'mix',u.t,'unit')},
+ cards:d=>startCards(+d.u),
+ say:d=>say(d.t,d.l,!!d.s),
+ playall:()=>{if(PA)stopAll();else playAll(UN[S.u].items,P.set.tr)},
+ review:()=>{const d=dueList();if(d.length)startLesson(d,'review','Ripasso','home');else{toast('Niente da ripassare per oggi');if(S.v!=='review')go('review')}},
+ hard:()=>{const s=ALL.filter(x=>rec(x.id)).sort((a,b)=>box(a.id)-box(b.id)||rec(a.id)[2]-rec(b.id)[2]).slice(0,12);startLesson(s,'review','Parole più difficili','home')},
+ pick:d=>{if(!LS||LS.done)return;const e=LS.q[LS.i],o=opts(e),i=+d.i;if(!o[i])return;
+  $$('.opt').forEach((b,k)=>{b.disabled=true;if(o[k].id===e.it.id)b.classList.add('ok');else if(k===i)b.classList.add('no')});
+  answer(o[i].id===e.it.id?'ok':'no')},
+ check:()=>{if(!LS||LS.done)return;const e=LS.q[LS.i],L=P.lang;
+  if(e.t==='build'){if(!e.sel.length)return;const a=e.sel.map(i=>e.tk[i]).join(' '),b=toks(e.it[L]).join(' ');answer(norm(a)===norm(b)?'ok':'no',norm(a)===norm(b)?'':'Ordine delle parole sbagliato.');return}
+  const a=$('#ans');if(!a.value.trim()){a.focus();return}const[r,info]=judge(a.value,e.it[L]);a.blur();answer(r,info)},
+ skip:()=>{if(LS&&!LS.done)answer('no')},
+ next:()=>{if(!LS)return;LS.i++;LS.done=false;render();window.scrollTo(0,0)},
+ quit:()=>{const b=LS&&LS.back==='unit';LS=null;go(b?'unit':'home')},
+ again:()=>{if(LS.mode==='review'){A.review();return}startLesson(LS.src,LS.mode,LS.title,LS.back)},
+ leave:()=>{const b=LS&&LS.back==='unit';LS=null;go(b?'unit':'home')},
+ tok:d=>{const e=LS.q[LS.i];if(LS.done||e.sel.includes(+d.ti))return;e.sel.push(+d.ti);$('.build').outerHTML=buildH(e)},
+ untok:d=>{const e=LS.q[LS.i];if(LS.done)return;e.sel.splice(+d.k,1);$('.build').outerHTML=buildH(e)},
+ ch:d=>{const a=$('#ans');if(!a||a.disabled)return;const s=a.selectionStart??a.value.length,t=a.selectionEnd??s;a.value=a.value.slice(0,s)+d.c+a.value.slice(t);a.focus();a.setSelectionRange(s+d.c.length,s+d.c.length)},
+ flip:()=>{CS.flip=!CS.flip;render()},
+ cnext:()=>cardMove(1),cprev:()=>cardMove(-1),
+ cg:d=>{grade(CS.items[CS.i],d.r);stats();cardMove(1)},
+ front:d=>{CS.front=d.f;CS.flip=false;render()},
+ shuf:()=>{CS.items=shuffle(CS.items);CS.i=0;CS.flip=false;render();toast('Schede mescolate')},
+ leave2:()=>go('unit',{u:CS.u}),
+ glv:d=>{S.g=d.l;render()},
+ bk:()=>{const j=JSON.stringify(P);$('#bkbox').innerHTML='<p class="m">Il tuo backup: copialo e conservalo, oppure incollalo in un\'altra installazione.</p><textarea id="bkt" readonly></textarea>';$('#bkt').value=j;$('#bkt').select();
+  try{navigator.clipboard.writeText(j).then(()=>toast('Backup copiato negli appunti'),()=>toast('Seleziona il testo e copialo'))}catch(e){toast('Seleziona il testo e copialo')}},
+ imp:()=>{$('#bkbox').innerHTML='<p class="m">Incolla qui il backup: sostituirà i progressi attuali.</p><textarea id="imt" aria-label="Backup da importare"></textarea><div class="acts"><button class="btn pri" data-a="impgo">Carica il backup</button></div>'},
+ impgo:()=>{try{if(adopt(JSON.parse($('#imt').value))){save();toast('Backup caricato');render()}else toast('Il testo non è un backup valido')}catch(e){toast('Il testo non è un backup valido')}},
+ reset:()=>{const b=$('#rst');b.textContent='Conferma: cancella tutto';b.dataset.a='reset2';setTimeout(()=>{if(b.isConnected){b.textContent='Azzera i progressi';b.dataset.a='reset'}},5000)},
+ reset2:()=>{const l=P.lang,s=P.set;P=DEF();P.lang=l;P.set=s;save();toast('Progressi azzerati');render()}
+};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const f=A[b.dataset.a];if(f){e.preventDefault();f(b.dataset,b)}});
+document.addEventListener('mousedown',e=>{if(e.target.closest('[data-a=ch]'))e.preventDefault()});
+document.addEventListener('input',e=>{const t=e.target;if(t.id==='q'){S.q=t.value;dres()}else if(t.id==='rate'){P.set.rate=+t.value;$('#rv').textContent=P.set.rate.toFixed(2)+'×';save()}});
+document.addEventListener('change',e=>{const t=e.target;
+ if(t.id&&t.id.startsWith('v-')){P.set.voice[t.dataset.l]=t.value;save();say(SAMPLE[t.dataset.l],t.dataset.l)}
+ else if(t.id==='auto'){P.set.auto=t.checked;save()}else if(t.id==='tr'){P.set.tr=t.checked;save()}else if(t.id==='goal'){P.set.goal=+t.value;save()}});
+document.addEventListener('keydown',e=>{const tag=e.target.tagName;
+ if(S.v==='lesson'&&LS){const ex=LS.q[LS.i];if(!ex)return;
+  if(e.key==='Enter'&&!(tag==='BUTTON'&&e.target.dataset.a&&!['next','check'].includes(e.target.dataset.a))){e.preventDefault();if(LS.done||ex.t==='intro')A.next();else if(['write','dett','build'].includes(ex.t))A.check();return}
+  if(!LS.done&&/^[1-4]$/.test(e.key)&&tag!=='INPUT'&&$('.opt'))A.pick({i:+e.key-1});return}
+ if(S.v==='cards'&&CS&&!/INPUT|SELECT|TEXTAREA/.test(tag)){
+  if(e.key===' '||(e.key==='Enter'&&e.target.classList.contains('fc'))){e.preventDefault();A.flip()}
+  else if(e.key==='ArrowRight')A.cnext();else if(e.key==='ArrowLeft')A.cprev();
+  else if(CS.flip&&(e.key==='1'||e.key==='2'))A.cg({r:e.key==='2'?'ok':'no'})}});
+
+/* avvio */
+if(SY){getV();try{SY.addEventListener('voiceschanged',getV)}catch(e){SY.onvoiceschanged=getV}[300,1200,3000].forEach(t=>setTimeout(getV,t))}
+if(/^https?:$/.test(location.protocol)&&window.top===window&&'serviceWorker' in navigator){for(const[r,h]of[['manifest','manifest.webmanifest'],['apple-touch-icon','icon-192.png']]){const m=document.createElement('link');m.rel=r;m.href=h;document.head.appendChild(m)}navigator.serviceWorker.register('sw.js').catch(()=>{})}
+render();
+}
+</script>
+</body>
+</html>
