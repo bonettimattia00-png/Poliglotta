@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Poliglotta</title>
-<meta name="claude:search" content="App offline per imparare inglese, francese e tedesco partendo dall'italiano, dal livello A1 al C2. Si sceglie la lingua, si segue un percorso di unità con parole e frasi e ci si esercita con schede, quiz, ascolto, dettato, scrittura e frasi da riordinare, ascoltando la pronuncia con le voci del dispositivo. Fascia colorata per ogni lingua, percorso a livelli con barre di avanzamento, ripasso a intervalli e grammatica essenziale. Simile a un corso di lingue tipo Duolingo o a flashcard tipo Anki.">
+<meta name="claude:search" content="App offline per imparare inglese, francese e tedesco partendo dall'italiano, dal livello A1 al C2. Si sceglie la lingua, si segue un percorso di unità con parole e frasi e ci si esercita con schede, quiz, abbinamenti, frasi da completare o riordinare, ascolto, dettato, scrittura, dialoghi in cui si sceglie la risposta ed esercizi di pronuncia col microfono, ascoltando la pronuncia con le voci del dispositivo. Fascia colorata per ogni lingua, percorso a livelli con barre di avanzamento, ripasso a intervalli e grammatica essenziale. Simile a un corso di lingue tipo Duolingo o a flashcard tipo Anki.">
 <meta name="theme-color" content="#c8102e">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -84,8 +84,8 @@ main>.band{margin-top:-1px}
 .spk{appearance:none;border:0;width:44px;height:44px;border-radius:50%;background:var(--soft);color:var(--ink);display:inline-grid;place-items:center;flex:none}
 .spk:hover{background:var(--line)}
 .spk.slow{width:auto;padding:0 13px;border-radius:22px;font-size:13px;font-weight:700}
-.sec{padding-top:clamp(24px,4vw,44px);padding-bottom:clamp(40px,6vw,72px)}
-.sec>h2:first-child{margin-top:0}
+section.sec{padding-top:clamp(24px,4vw,44px);padding-bottom:clamp(40px,6vw,72px)}
+section.sec>h2:first-child{margin-top:0}
 .narrow{max-width:860px}
 .lead{font-size:17px;max-width:62ch;color:var(--mut);margin:0 0 8px}
 .lead b{color:var(--ink)}
@@ -198,8 +198,37 @@ textarea{width:100%;min-height:140px;border-radius:12px;border:1.5px solid var(-
 .help li{margin:6px 0}
 #toast{position:fixed;left:50%;bottom:max(20px,env(safe-area-inset-bottom));transform:translate(-50%,30px);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;font-weight:600;font-size:15px;opacity:0;pointer-events:none;transition:.25s;max-width:calc(100% - 32px);z-index:9}
 #toast.on{opacity:1;transform:translate(-50%,0)}
+
+.match{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:18px}
+.match .col{display:grid;gap:10px;align-content:start}
+.mt{appearance:none;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:10px 12px;min-height:60px;font-weight:600;font-size:16px;line-height:1.25;box-shadow:0 3px 0 var(--line);overflow-wrap:anywhere}
+.mt.sel{border-color:var(--ca);box-shadow:0 3px 0 var(--ca);background:var(--soft)}
+.mt.done{border-color:var(--ok);background:var(--okb);color:var(--ok);box-shadow:none;opacity:.75}
+.mt.bad{border-color:var(--no);background:var(--nob);animation:shake .3s}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.gap{font:700 clamp(22px,3.8vw,32px)/1.35 Sora,Figtree,system-ui,sans-serif;margin:0 0 8px}
+.gap u{display:inline-block;min-width:3em;border-bottom:3px solid var(--ca);text-decoration:none;color:var(--ca);text-align:center}
+.mic{appearance:none;border:0;width:96px;height:96px;border-radius:50%;background:var(--c);color:var(--on);display:grid;place-items:center;box-shadow:0 10px 24px rgba(0,0,0,.18);flex:none}
+.mic.on{animation:pulse 1.1s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(120,120,120,.45)}100%{box-shadow:0 0 0 24px rgba(120,120,120,0)}}
+#heard p{margin:10px 0 0}
+.w{display:inline-block;margin:0 5px 5px 0;padding:3px 9px;border-radius:8px;font-weight:600;font-size:17px}
+.w.y{background:var(--okb);color:var(--ok)}.w.n{background:var(--nob);color:var(--no)}
+.score{font:700 30px/1 Sora,system-ui,sans-serif}
+.chat{display:grid;gap:10px;margin-top:8px}
+.bub{max-width:86%;padding:10px 46px 10px 14px;border-radius:18px;display:grid;gap:2px;position:relative}
+.bub.a{justify-self:start;background:var(--soft);border-bottom-left-radius:6px}
+.bub.b{justify-self:end;background:var(--c);color:var(--on);border-bottom-right-radius:6px}
+.bub .it{color:inherit;opacity:.78;font-size:14px}
+.who{font-size:12px;font-weight:700;opacity:.7}
+.bs{appearance:none;border:0;background:none;color:inherit;opacity:.75;position:absolute;right:2px;top:2px;width:44px;height:44px;display:grid;place-items:center}
+.res.match{background:var(--okb);color:var(--ok)}
+.fb .acts{align-items:flex-start;align-content:flex-start}
+.fb .acts .btn{flex:0 1 auto;height:auto}
+.lead+.lvl{margin-top:26px}
+.opt small{font-size:14px}
 @media(max-width:600px){.stats{width:100%;order:3;font-size:13px}.row{padding:10px 2px}.tg{font-size:16px}.dots{display:none}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body class="en">
@@ -221,6 +250,7 @@ textarea{width:100%;min-height:140px;border-radius:12px;border:1.5px solid var(-
  <nav class="wrap tabs" aria-label="Sezioni">
   <button class="tab" data-a="nav" data-v="home" aria-current="page">Percorso</button>
   <button class="tab" data-a="nav" data-v="review">Ripasso<span class="badge" id="s-due" hidden></span></button>
+  <button class="tab" data-a="nav" data-v="dlg">Dialoghi</button>
   <button class="tab" data-a="nav" data-v="dict">Dizionario</button>
   <button class="tab" data-a="nav" data-v="gram">Grammatica</button>
   <button class="tab" data-a="nav" data-v="set">Impostazioni</button>
@@ -1058,6 +1088,117 @@ de:[
 ]}
 };
 
+const D=[
+{l:'A1',t:'Al bar',x:`
+A|Buongiorno! Cosa prende?|Good morning! What can I get you?|Bonjour ! Qu'est-ce que je vous sers ?|Guten Morgen! Was darf es sein?
+B|Un caffè e un cornetto, per favore.|A coffee and a croissant, please.|Un café et un croissant, s'il vous plaît.|Einen Kaffee und ein Croissant, bitte.
+A|Qui o da portare via?|To have here or to take away?|Sur place ou à emporter ?|Zum Hieressen oder zum Mitnehmen?
+B|Qui, grazie.|Here, thanks.|Sur place, merci.|Hier, danke.
+A|Ecco a lei. Sono quattro euro.|Here you are. That's four euros.|Voilà. Ça fait quatre euros.|Bitte schön. Das macht vier Euro.
+B|Posso pagare con la carta?|Can I pay by card?|Je peux payer par carte ?|Kann ich mit Karte bezahlen?
+A|Certo, nessun problema.|Of course, no problem.|Bien sûr, pas de problème.|Natürlich, kein Problem.
+B|Grazie mille, buona giornata!|Thanks a lot, have a nice day!|Merci beaucoup, bonne journée !|Vielen Dank, schönen Tag noch!`},
+{l:'A1',t:'Un nuovo amico',x:`
+A|Ciao! Sei nuovo qui?|Hi! Are you new here?|Salut ! Tu es nouveau ici ?|Hallo! Bist du neu hier?
+B|Sì, sono arrivato ieri. Mi chiamo Luca.|Yes, I arrived yesterday. My name is Luca.|Oui, je suis arrivé hier. Je m'appelle Luca.|Ja, ich bin gestern angekommen. Ich heiße Luca.
+A|Piacere, io sono Anna. Di dove sei?|Nice to meet you, I'm Anna. Where are you from?|Enchantée, moi, c'est Anna. Tu viens d'où ?|Freut mich, ich bin Anna. Woher kommst du?
+B|Sono italiano, di Bologna. E tu?|I'm Italian, from Bologna. And you?|Je suis italien, de Bologne. Et toi ?|Ich bin Italiener, aus Bologna. Und du?
+A|Io sono di qui. Che cosa fai?|I'm from here. What do you do?|Moi, je suis d'ici. Qu'est-ce que tu fais ?|Ich bin von hier. Was machst du?
+B|Sono studente. Studio economia.|I'm a student. I study economics.|Je suis étudiant. J'étudie l'économie.|Ich bin Student. Ich studiere Wirtschaft.
+A|Che bello! Benvenuto in città.|How nice! Welcome to the city.|Super ! Bienvenue en ville.|Wie schön! Willkommen in der Stadt.
+B|Grazie, a presto!|Thanks, see you soon!|Merci, à bientôt !|Danke, bis bald!`},
+{l:'A2',t:'In albergo',x:`
+A|Buonasera, come posso aiutarla?|Good evening, how can I help you?|Bonsoir, je peux vous aider ?|Guten Abend, wie kann ich Ihnen helfen?
+B|Ho prenotato una camera a nome Bianchi.|I have a room booked under the name Bianchi.|J'ai réservé une chambre au nom de Bianchi.|Ich habe ein Zimmer auf den Namen Bianchi reserviert.
+A|Sì, una doppia per tre notti. Ha un documento?|Yes, a double room for three nights. Do you have some ID?|Oui, une chambre double pour trois nuits. Vous avez une pièce d'identité ?|Ja, ein Doppelzimmer für drei Nächte. Haben Sie einen Ausweis?
+B|Ecco il mio passaporto.|Here's my passport.|Voici mon passeport.|Hier ist mein Reisepass.
+A|Grazie. La colazione è dalle sette alle dieci.|Thank you. Breakfast is from seven to ten.|Merci. Le petit-déjeuner est servi de sept heures à dix heures.|Danke. Frühstück gibt es von sieben bis zehn Uhr.
+B|C'è il wifi in camera?|Is there Wi-Fi in the room?|Il y a le wifi dans la chambre ?|Gibt es WLAN im Zimmer?
+A|Sì, la password è sul cartoncino. Ecco la chiave.|Yes, the password is on the card. Here's your key.|Oui, le mot de passe est sur la carte. Voici votre clé.|Ja, das Passwort steht auf der Karte. Hier ist Ihr Schlüssel.
+B|Perfetto, grazie mille.|Perfect, thank you very much.|Parfait, merci beaucoup.|Perfekt, vielen Dank.`},
+{l:'A2',t:'Dal medico',x:`
+A|Buongiorno, si accomodi. Cosa si sente?|Good morning, have a seat. What seems to be the problem?|Bonjour, asseyez-vous. Qu'est-ce qui ne va pas ?|Guten Tag, nehmen Sie Platz. Was fehlt Ihnen?
+B|Ho mal di gola e un po' di febbre.|I have a sore throat and a slight temperature.|J'ai mal à la gorge et un peu de fièvre.|Ich habe Halsschmerzen und etwas Fieber.
+A|Da quanto tempo?|How long have you had it?|Depuis combien de temps ?|Seit wann?
+B|Da due giorni.|For two days.|Depuis deux jours.|Seit zwei Tagen.
+A|È allergico a qualche medicina?|Are you allergic to any medicine?|Vous êtes allergique à un médicament ?|Sind Sie gegen ein Medikament allergisch?
+B|No, non che io sappia.|No, not that I know of.|Non, pas que je sache.|Nein, nicht dass ich wüsste.
+A|Prenda questo sciroppo tre volte al giorno e si riposi.|Take this syrup three times a day and get some rest.|Prenez ce sirop trois fois par jour et reposez-vous.|Nehmen Sie diesen Sirup dreimal täglich und ruhen Sie sich aus.
+B|Va bene, grazie dottore.|All right, thank you, doctor.|D'accord, merci docteur.|In Ordnung, danke, Herr Doktor.`},
+{l:'B1',t:'Colloquio di lavoro',x:`
+A|Mi parli un po' di lei.|Tell me a little about yourself.|Parlez-moi un peu de vous.|Erzählen Sie mir ein bisschen von sich.
+B|Ho trent'anni e lavoro nel marketing da sei anni.|I'm thirty and I've been working in marketing for six years.|J'ai trente ans et je travaille dans le marketing depuis six ans.|Ich bin dreißig und arbeite seit sechs Jahren im Marketing.
+A|Perché vuole lasciare il suo lavoro attuale?|Why do you want to leave your current job?|Pourquoi voulez-vous quitter votre poste actuel ?|Warum möchten Sie Ihre jetzige Stelle verlassen?
+B|Cerco nuove sfide e più responsabilità.|I'm looking for new challenges and more responsibility.|Je cherche de nouveaux défis et plus de responsabilités.|Ich suche neue Herausforderungen und mehr Verantwortung.
+A|Qual è il suo punto debole?|What is your weakness?|Quel est votre point faible ?|Was ist Ihre Schwäche?
+B|A volte sono troppo perfezionista, ma sto imparando a delegare.|Sometimes I'm too much of a perfectionist, but I'm learning to delegate.|Je suis parfois trop perfectionniste, mais j'apprends à déléguer.|Manchmal bin ich zu perfektionistisch, aber ich lerne, Aufgaben abzugeben.
+A|Ha qualche domanda per noi?|Do you have any questions for us?|Vous avez des questions à nous poser ?|Haben Sie Fragen an uns?
+B|Sì, com'è organizzato il team?|Yes, how is the team organised?|Oui, comment l'équipe est-elle organisée ?|Ja, wie ist das Team organisiert?`},
+{l:'B1',t:'Programmi per il fine settimana',x:`
+A|Che programmi hai per il fine settimana?|What are your plans for the weekend?|Qu'est-ce que tu fais ce week-end ?|Was hast du am Wochenende vor?
+B|Niente di speciale. Hai qualche idea?|Nothing special. Do you have any ideas?|Rien de spécial. Tu as une idée ?|Nichts Besonderes. Hast du eine Idee?
+A|Potremmo andare in montagna, se fa bel tempo.|We could go to the mountains if the weather's nice.|On pourrait aller à la montagne, s'il fait beau.|Wir könnten in die Berge fahren, wenn das Wetter schön ist.
+B|Ottima idea! Ma le previsioni dicono pioggia.|Great idea! But the forecast says rain.|Bonne idée ! Mais la météo annonce de la pluie.|Gute Idee! Aber laut Wettervorhersage soll es regnen.
+A|Allora andiamo a vedere la mostra in centro.|Then let's go and see the exhibition in the centre.|Alors allons voir l'exposition en centre-ville.|Dann gehen wir in die Ausstellung in der Innenstadt.
+B|Va bene. A che ora ci vediamo?|All right. What time shall we meet?|D'accord. On se retrouve à quelle heure ?|Einverstanden. Wann treffen wir uns?
+A|Alle dieci davanti al museo?|At ten in front of the museum?|À dix heures devant le musée ?|Um zehn vor dem Museum?
+B|Perfetto, a sabato!|Perfect, see you on Saturday!|Parfait, à samedi !|Perfekt, bis Samstag!`},
+{l:'B2',t:'Un reclamo al telefono',x:`
+A|Servizio clienti, buongiorno. Come posso aiutarla?|Customer service, good morning. How can I help you?|Service client, bonjour. Que puis-je faire pour vous ?|Kundenservice, guten Tag. Wie kann ich Ihnen helfen?
+B|Ho ordinato una lavatrice tre settimane fa e non è ancora arrivata.|I ordered a washing machine three weeks ago and it still hasn't arrived.|J'ai commandé un lave-linge il y a trois semaines et il n'est toujours pas arrivé.|Ich habe vor drei Wochen eine Waschmaschine bestellt, und sie ist immer noch nicht angekommen.
+A|Mi dispiace molto. Mi può dare il numero dell'ordine?|I'm very sorry. Could you give me the order number?|Je suis vraiment désolé. Vous pouvez me donner le numéro de commande ?|Das tut mir sehr leid. Können Sie mir die Bestellnummer geben?
+B|Certo, è il quattro, cinque, sette, due.|Of course, it's four, five, seven, two.|Bien sûr, c'est le quatre, cinq, sept, deux.|Natürlich, sie lautet vier, fünf, sieben, zwei.
+A|Vedo che c'è stato un problema con il corriere.|I can see there was a problem with the courier.|Je vois qu'il y a eu un problème avec le transporteur.|Ich sehe, dass es ein Problem mit dem Lieferdienst gab.
+B|Capisco, ma ho bisogno della lavatrice al più presto.|I understand, but I need the washing machine as soon as possible.|Je comprends, mais j'ai besoin du lave-linge au plus vite.|Ich verstehe, aber ich brauche die Waschmaschine so schnell wie möglich.
+A|Gliela consegniamo domani e le rimborsiamo le spese di spedizione.|We'll deliver it tomorrow and refund the shipping costs.|Nous vous le livrons demain et nous vous remboursons les frais de livraison.|Wir liefern sie morgen und erstatten Ihnen die Versandkosten.
+B|Mi sembra una soluzione ragionevole. Grazie.|That sounds like a reasonable solution. Thank you.|Ça me semble une solution raisonnable. Merci.|Das klingt nach einer vernünftigen Lösung. Danke.`},
+{l:'B2',t:'Lavorare da casa: pro e contro',x:`
+A|Secondo te il lavoro da casa è il futuro?|Do you think working from home is the future?|Selon toi, le télétravail, c'est l'avenir ?|Glaubst du, Homeoffice ist die Zukunft?
+B|In parte sì: si risparmia tempo e si inquina meno.|Partly, yes: you save time and pollute less.|En partie, oui : on gagne du temps et on pollue moins.|Zum Teil ja: Man spart Zeit und belastet die Umwelt weniger.
+A|Però molti si sentono isolati.|But many people feel isolated.|Pourtant, beaucoup de gens se sentent isolés.|Aber viele fühlen sich isoliert.
+B|È vero, per questo preferisco una soluzione ibrida.|That's true, which is why I prefer a hybrid arrangement.|C'est vrai, c'est pour ça que je préfère une formule hybride.|Das stimmt, deshalb bevorzuge ich ein hybrides Modell.
+A|E le aziende non temono un calo di produttività?|And aren't companies afraid that productivity will drop?|Et les entreprises ne craignent pas une baisse de productivité ?|Und fürchten die Unternehmen keinen Rückgang der Produktivität?
+B|Gli studi dimostrano il contrario, purché ci siano obiettivi chiari.|Studies show the opposite, as long as there are clear goals.|Les études montrent le contraire, à condition qu'il y ait des objectifs clairs.|Studien zeigen das Gegenteil, vorausgesetzt, es gibt klare Ziele.
+A|Non ci avevo pensato.|I hadn't thought of that.|Je n'y avais pas pensé.|Daran hatte ich nicht gedacht.
+B|Insomma, dipende tutto dall'organizzazione.|In short, it all depends on how it's organised.|Bref, tout dépend de l'organisation.|Kurz gesagt, es hängt alles von der Organisation ab.`},
+{l:'C1',t:'Una riunione di lavoro',x:`
+A|Passiamo al punto successivo dell'ordine del giorno.|Let's move on to the next item on the agenda.|Passons au point suivant de l'ordre du jour.|Kommen wir zum nächsten Punkt der Tagesordnung.
+B|Se posso, vorrei aggiungere qualcosa sul budget.|If I may, I'd like to add something about the budget.|Si vous le permettez, j'aimerais ajouter quelque chose sur le budget.|Wenn ich darf, möchte ich noch etwas zum Budget sagen.
+A|Prego, la ascoltiamo.|Go ahead, we're listening.|Je vous en prie, nous vous écoutons.|Bitte, wir hören Ihnen zu.
+B|Le cifre attuali non tengono conto dell'aumento dei costi energetici.|The current figures don't take into account the rise in energy costs.|Les chiffres actuels ne tiennent pas compte de la hausse des coûts de l'énergie.|Die aktuellen Zahlen berücksichtigen nicht den Anstieg der Energiekosten.
+A|Ha una stima dell'impatto?|Do you have an estimate of the impact?|Vous avez une estimation de l'impact ?|Haben Sie eine Schätzung der Auswirkungen?
+B|A occhio e croce, un dieci per cento in più.|At a rough guess, about ten percent more.|À vue de nez, environ dix pour cent de plus.|Grob geschätzt etwa zehn Prozent mehr.
+A|Allora dovremo rivedere le priorità.|Then we'll have to rethink our priorities.|Alors il faudra revoir nos priorités.|Dann müssen wir unsere Prioritäten überdenken.
+B|Esatto. Propongo di riparlarne giovedì con dati aggiornati.|Exactly. I suggest we discuss it again on Thursday with updated figures.|Exactement. Je propose d'en reparler jeudi avec des chiffres à jour.|Genau. Ich schlage vor, am Donnerstag mit aktuellen Zahlen darauf zurückzukommen.`},
+{l:'C1',t:'Parlare di un romanzo',x:`
+A|Hai finito il romanzo che ti ho prestato?|Have you finished the novel I lent you?|Tu as fini le roman que je t'ai prêté ?|Hast du den Roman ausgelesen, den ich dir geliehen habe?
+B|Sì, l'ho divorato in un fine settimana.|Yes, I devoured it in a weekend.|Oui, je l'ai dévoré en un week-end.|Ja, ich habe ihn an einem Wochenende verschlungen.
+A|E che ne pensi del finale?|And what do you think of the ending?|Et qu'est-ce que tu penses de la fin ?|Und was hältst du vom Ende?
+B|Mi ha spiazzato: non me l'aspettavo per niente.|It caught me off guard: I didn't see it coming at all.|Elle m'a pris de court : je ne m'y attendais pas du tout.|Es hat mich völlig überrascht: Damit hatte ich überhaupt nicht gerechnet.
+A|A me è sembrato un po' forzato.|It seemed a bit forced to me.|Moi, je l'ai trouvée un peu forcée.|Mir kam es etwas gezwungen vor.
+B|Capisco, eppure trovo che sia coerente con il personaggio.|I see, and yet I think it's consistent with the character.|Je comprends, et pourtant je la trouve cohérente avec le personnage.|Verstehe, und doch finde ich, dass es zur Figur passt.
+A|Forse dovrei rileggerlo.|Maybe I should read it again.|Je devrais peut-être le relire.|Vielleicht sollte ich ihn noch einmal lesen.
+B|Te lo consiglio: si notano molti più dettagli.|I'd recommend it: you notice a lot more details.|Je te le conseille : on remarque beaucoup plus de détails.|Das kann ich dir empfehlen: Man bemerkt viel mehr Details.`},
+{l:'C2',t:'Un dibattito pubblico',x:`
+A|Molti sostengono che l'intelligenza artificiale distruggerà posti di lavoro.|Many people argue that artificial intelligence will destroy jobs.|Beaucoup affirment que l'intelligence artificielle va détruire des emplois.|Viele behaupten, dass künstliche Intelligenz Arbeitsplätze vernichten wird.
+B|È una visione un po' semplicistica, a mio avviso.|That's a rather simplistic view, in my opinion.|C'est une vision un peu simpliste, à mon sens.|Das ist meiner Ansicht nach eine etwas vereinfachte Sichtweise.
+A|Eppure i dati sembrano darle torto.|And yet the data seem to prove you wrong.|Pourtant, les données semblent vous donner tort.|Dabei scheinen die Daten Ihnen nicht recht zu geben.
+B|I dati vanno interpretati: ogni rivoluzione tecnologica ha creato nuovi mestieri.|Data need to be interpreted: every technological revolution has created new professions.|Les données doivent être interprétées : chaque révolution technologique a créé de nouveaux métiers.|Daten muss man interpretieren: Jede technologische Revolution hat neue Berufe geschaffen.
+A|Ma a quale prezzo sociale?|But at what social cost?|Mais à quel prix social ?|Aber zu welchem sozialen Preis?
+B|Questo è il nodo della questione: serve una transizione governata.|That's the crux of the matter: we need a managed transition.|C'est là le nœud du problème : il faut une transition encadrée.|Das ist der Kern der Sache: Wir brauchen einen gesteuerten Übergang.
+A|Quindi lei invoca un intervento dello Stato?|So you're calling for state intervention?|Vous appelez donc à une intervention de l'État ?|Sie fordern also ein Eingreifen des Staates?
+B|Non necessariamente, ma lasciar fare tutto al mercato sarebbe miope.|Not necessarily, but leaving it all to the market would be short-sighted.|Pas forcément, mais tout laisser au marché serait une vision à courte vue.|Nicht unbedingt, aber alles dem Markt zu überlassen, wäre kurzsichtig.`},
+{l:'C2',t:'Una critica diplomatica',x:`
+A|Allora, cosa ne pensi della mia nuova ricetta?|So, what do you think of my new recipe?|Alors, qu'est-ce que tu penses de ma nouvelle recette ?|Und, wie findest du mein neues Rezept?
+B|Diciamo che è... originale.|Let's just say it's... original.|Disons qu'elle est... originale.|Sagen wir mal, es ist... originell.
+A|Dai, non girarci intorno. Non ti piace?|Come on, don't beat about the bush. You don't like it?|Allez, ne tourne pas autour du pot. Tu n'aimes pas ?|Komm, red nicht um den heißen Brei herum. Schmeckt es dir nicht?
+B|Non è questo, ma forse hai un po' esagerato con il peperoncino.|It's not that, but maybe you went a bit overboard with the chilli.|Ce n'est pas ça, mais tu as peut-être eu la main un peu lourde avec le piment.|Das ist es nicht, aber vielleicht hast du es mit dem Chili etwas übertrieben.
+A|Lo sapevo! Avrei dovuto seguire la ricetta alla lettera.|I knew it! I should have followed the recipe to the letter.|Je le savais ! J'aurais dû suivre la recette à la lettre.|Ich wusste es! Ich hätte mich genau an das Rezept halten sollen.
+B|Ma no, l'idea di fondo è ottima, va solo messa a punto.|Not at all, the basic idea is excellent, it just needs fine-tuning.|Mais non, l'idée de départ est excellente, il faut juste la peaufiner.|Ach was, die Grundidee ist hervorragend, sie muss nur noch verfeinert werden.
+A|Sei sempre così diplomatico!|You're always so diplomatic!|Tu es toujours si diplomate !|Du bist immer so diplomatisch!
+B|Qualcuno dovrà pur esserlo!|Well, someone has to be!|Il faut bien que quelqu'un le soit !|Einer muss es ja sein!`}
+];
+
 </script>
 <script>
 {
@@ -1076,6 +1217,8 @@ U.forEach((u,i)=>{cnt[u.l]=(cnt[u.l]||0)+1;const id=u.l.toLowerCase()+'-'+cnt[u.
  const parse=(s,k)=>s.trim().split('\n').map(r=>r.trim()).filter(Boolean).map(r=>{const f=r.split('|');return{id:id+':'+f[0],it:f[0],en:f[1],fr:f[2],de:f[3],k,u:i}});
  UN.push({l:u.l,t:u.t,id,i,items:[...parse(u.w,'w'),...parse(u.p,'p')]})});
 const ALL=UN.flatMap(u=>u.items),BY=new Map(ALL.map(x=>[x.id,x]));
+const DL=D.map((d,i)=>({l:d.l,t:d.t,i,id:d.l.toLowerCase()+'-'+d.t,lines:d.x.trim().split('\n').map(r=>r.trim()).filter(Boolean).map(r=>{const f=r.split('|');return{w:f[0],it:f[1],en:f[2],fr:f[3],de:f[4]}})}));
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition||null;
 
 /* testo */
 const alts=s=>String(s).split('/').map(x=>x.trim()).filter(Boolean);
@@ -1106,9 +1249,9 @@ function judge(inp,ans){const i=norm(inp);let best=['no',''];
 
 /* salvataggio */
 const KEY='poliglotta.v1';
-const DEF=()=>({lang:'en',r:{},xp:0,st:{d:0,n:0},xd:{d:0,x:0},set:{rate:1,auto:true,tr:false,goal:50,voice:{}}});
+const DEF=()=>({lang:'en',r:{},dg:{},xp:0,st:{d:0,n:0},xd:{d:0,x:0},set:{rate:1,auto:true,tr:false,goal:50,spk:false,voice:{}}});
 let P=DEF();
-function adopt(s){if(!s||typeof s!=='object'||typeof s.r!=='object')return false;const d=DEF();P=Object.assign(d,s);P.set=Object.assign(DEF().set,s.set||{});P.set.voice=Object.assign({},P.set.voice||{});if(!LANG[P.lang])P.lang='en';return true}
+function adopt(s){if(!s||typeof s!=='object'||typeof s.r!=='object')return false;const d=DEF();P=Object.assign(d,s);P.set=Object.assign(DEF().set,s.set||{});P.set.voice=Object.assign({},P.set.voice||{});if(!P.dg||typeof P.dg!=='object')P.dg={};if(!LANG[P.lang])P.lang='en';return true}
 try{adopt(JSON.parse(localStorage.getItem(KEY)||'null'))}catch(e){}
 let warned=false;
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){if(!warned){warned=true;toast('Attenzione: questo browser non permette di salvare i progressi')}}};
@@ -1134,10 +1277,13 @@ function voice(l){const vs=vl(l);if(!vs.length)return null;const u=P.set.voice[l
  const loc=(l==='it'?'it-IT':LANG[l].loc).toLowerCase();
  const sc=v=>((v.lang||'').toLowerCase().replace('_','-')===loc?4:0)+(v.localService?2:0)+(v.default?1:0);
  return vs.slice().sort((a,b)=>sc(b)-sc(a))[0]}
+function voice2(l){const v=voice(l),vs=vl(l).filter(x=>!v||x.voiceURI!==v.voiceURI);if(!vs.length)return v;
+ const loc=(v?v.lang:LANG[l].loc).toLowerCase().replace('_','-'),sc=x=>((x.lang||'').toLowerCase().replace('_','-')===loc?4:0)+(!v||x.localService===v.localService?2:0);
+ return vs.slice().sort((a,b)=>sc(b)-sc(a))[0]}
 const hasVoice=l=>!SY?false:VO.length?vl(l).length>0:true;
-function say(t,l,slow,end){
+function say(t,l,slow,end,vo){
  if(!SY){toast('La sintesi vocale non è disponibile in questo browser');end&&end();return}
- const u=new SpeechSynthesisUtterance(clean(t)),v=voice(l);
+ const u=new SpeechSynthesisUtterance(clean(t)),v=vo||voice(l);
  u.lang=v?v.lang:(l==='it'?'it-IT':LANG[l].loc);if(v)u.voice=v;
  u.rate=Math.max(.3,Math.min(2,P.set.rate*(slow?.62:1)));
  if(end){let done=false;const f=()=>{if(!done){done=true;end()}};u.onend=f;u.onerror=f}
@@ -1158,6 +1304,7 @@ let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on
 const IC={
  spk:'<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.6 6a8.6 8.6 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
  play:'<svg viewBox="0 0 24 24" width="40" height="40" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3z" fill="currentColor"/><path d="M15 8.5a5 5 0 0 1 0 7M17.8 5.8a8.8 8.8 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+ mic:'<svg viewBox="0 0 24 24" width="40" height="40" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4M9 21h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
  x:'<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>'};
 const spk=(t,l)=>`<button class="spk" data-a="say" data-l="${l}" data-t="${esc(t)}" aria-label="Ascolta">${IC.spk}</button><button class="spk slow" data-a="say" data-s="1" data-l="${l}" data-t="${esc(t)}" aria-label="Ascolta lentamente">lento</button>`;
 const dots=b=>`<span class="dots" title="Memoria ${b}/5">${[1,2,3,4,5].map(i=>`<i class="${i<=b?'f':''}"></i>`).join('')}</span>`;
@@ -1165,12 +1312,13 @@ const row=(x,tag)=>{const L=P.lang;return `<div class="row" data-id="${esc(x.id)
 const ln=()=>LANG[P.lang].n.toLowerCase();
 
 const S={v:'home',u:0,g:'',q:''};
-let LS=null,CS=null;
-function go(v,o){stopAll();Object.assign(S,o||{});S.v=v;render();window.scrollTo(0,0)}
-function render(){document.body.className=P.lang+(S.v==='lesson'||S.v==='cards'?' focus':'');hdr();
- ({home:vHome,unit:vUnit,lesson:vLesson,cards:vCards,review:vReview,dict:vDict,gram:vGram,set:vSet}[S.v]||vHome)()}
+let LS=null,CS=null,CH=null,REC=null;
+const stopRec=()=>{if(REC){try{REC.abort()}catch(x){}REC=null}};
+function go(v,o){stopAll();stopRec();if(CH)CH.run={};Object.assign(S,o||{});S.v=v;render();window.scrollTo(0,0)}
+function render(){document.body.className=P.lang+(['lesson','cards','chat'].includes(S.v)?' focus':'');hdr();
+ ({home:vHome,unit:vUnit,lesson:vLesson,cards:vCards,review:vReview,dict:vDict,gram:vGram,set:vSet,dlg:vDlg,chat:vChat}[S.v]||vHome)()}
 function hdr(){$$('.lt').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===P.lang));
- const tv=['unit','lesson','cards'].includes(S.v)?'home':S.v;
+ const tv=['unit','lesson','cards'].includes(S.v)?'home':S.v==='chat'?'dlg':S.v;
  $$('.tab').forEach(b=>b.dataset.v===tv?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
  stats();const m=$('meta[name=theme-color]');if(m)m.setAttribute('content',{en:'#c8102e',fr:'#1f47d6',de:'#f4c300'}[P.lang])}
 function stats(){const s=streak(),d=dueList().length,b=$('#s-due');$('#s-st').textContent=s+(s===1?' giorno di fila':' giorni di fila');$('#s-xp').textContent=P.xp+' XP';b.textContent=d;b.hidden=!d}
@@ -1192,9 +1340,9 @@ function vHome(){const u=nextUnit(),p=uPct(u),due=dueList().length,L=P.lang,li=L
   return `<div class="lvl"><div class="lvh"><b>${l}</b><span>${LV[l]}</span><em>${lp}% completato</em></div><div class="units">${us.map(x=>{const q=uPct(x);return `<button class="uc${x===u?' cur':''}" data-a="unit" data-u="${x.i}"><span class="t">${esc(x.t)}</span><span class="m">${x.items.length} elementi · ${q}%</span><span class="bar"><i style="width:${q}%"></i></span></button>`}).join('')}</div></div>`}).join('')}</section>`;
  vwarn()}
 
-const MODES=[['mix','Lezione','Parole nuove e un mix di esercizi'],['cards','Schede','Gira le carte e valuta te stesso'],['quiz','Quiz','Scelta multipla nei due sensi'],['listen','Ascolto','Ascolta e riconosci'],['write','Scrittura','Scrivi la traduzione'],['dett','Dettato','Ascolta e scrivi ciò che senti'],['build','Componi','Riordina le parole della frase']];
+const MODES=[['mix','Lezione','Parole nuove e un mix di esercizi'],['cards','Schede','Gira le carte e valuta te stesso'],['match','Abbinamenti','Collega ogni parola alla traduzione'],['quiz','Quiz','Scelta multipla nei due sensi'],['gap','Completa','Scegli la parola mancante'],['listen','Ascolto','Ascolta e riconosci'],['write','Scrittura','Scrivi la traduzione'],['dett','Dettato','Ascolta e scrivi ciò che senti'],['build','Componi','Riordina le parole della frase'],['speak','Parla','Leggi ad alta voce col microfono']];
 function vUnit(){const u=UN[S.u],L=P.lang,p=uPct(u),ws=u.items.filter(x=>x.k==='w'),ps=u.items.filter(x=>x.k==='p'),hv=hasVoice(L);
- const ok=m=>m==='build'?ps.some(x=>toks(x[L]).length>=3):(m==='listen'||m==='dett')?hv:true;
+ const ok=m=>m==='build'||m==='gap'?ps.some(x=>toks(x[L]).length>=3):(m==='listen'||m==='dett')?hv:m==='speak'?!!SR:true;
  main.innerHTML=`<section class="wrap sec"><button class="back" data-a="nav" data-v="home">← Percorso</button>
  <div class="uhead"><div><p class="lvtag">${u.l} · ${LV[u.l]} · ${LANG[L].n}</p><h1>${esc(u.t)}</h1></div><div class="upct"><b>${p}%</b><span class="bar"><i style="width:${p}%"></i></span></div></div>
  <div class="modes">${MODES.map(([m,t,d])=>`<button class="mode${m==='mix'?' pri':''}" data-a="${m==='cards'?'cards':'lesson'}" data-m="${m}" data-u="${u.i}"${ok(m)?'':' disabled'}><b>${t}</b><span>${d}</span></button>`).join('')}</div>
@@ -1205,20 +1353,24 @@ function vUnit(){const u=UN[S.u],L=P.lang,p=uPct(u),ws=u.items.filter(x=>x.k==='
 
 /* lezione */
 function mkEx(it,mode){const L=P.lang,b=box(it.id),ph=it.k==='p'&&toks(it[L]).length>=3,hv=hasVoice(L);let t;
- if(mode==='quiz')t=pick(['t2i','i2t']);else if(mode==='write')t='write';else if(mode==='listen')t='lmc';else if(mode==='dett')t='dett';else if(mode==='build')t='build';
- else t=b<=0?'t2i':b===1?pick(['i2t','lmc']):b===2?(ph?'build':pick(['write','i2t'])):b===3?(ph?pick(['build','dett']):pick(['write','lmc'])):pick(['write','dett']);
+ if(mode==='quiz')t=pick(['t2i','i2t']);else if(['write','dett','build','gap','speak'].includes(mode))t=mode;else if(mode==='listen')t='lmc';
+ else{t=b<=0?'t2i':b===1?pick(ph?['i2t','lmc','gap']:['i2t','lmc']):b===2?(ph?pick(['build','gap']):pick(['write','i2t'])):b===3?(ph?pick(['build','dett','gap']):pick(['write','lmc'])):pick(['write','dett']);if(P.set.spk&&SR&&b>=2&&Math.random()<.3)t='speak'}
  if(!hv&&t==='lmc')t='i2t';if(!hv&&t==='dett')t='write';
  return{t,it}}
 function startLesson(src,mode,title,back){const L=P.lang;let pool=src.slice();
- if(mode==='build')pool=pool.filter(x=>x.k==='p'&&toks(x[L]).length>=3);
+ if(mode==='build'||mode==='gap')pool=pool.filter(x=>x.k==='p'&&toks(x[L]).length>=3);
  if(!pool.length){toast('Nessun elemento disponibile per questo esercizio');return}
  const r=x=>rec(x.id),fresh=pool.filter(x=>!r(x)),seen=shuffle(pool.filter(x=>r(x))).sort((a,b)=>r(a)[0]-r(b)[0]||r(a)[1]-r(b)[1]);
  let q=[];
  if(mode==='mix'){const nn=Math.min(fresh.length,seen.length>=5?3:5);let sel=[...fresh.slice(0,nn),...seen.slice(0,8-nn)];if(sel.length<8)sel=sel.concat(fresh.slice(nn,nn+8-sel.length));
-  sel.filter(x=>!r(x)).forEach(x=>q.push({t:'intro',it:x}));q=q.concat(shuffle(sel).map(x=>mkEx(x,'mix')))}
+  sel.filter(x=>!r(x)).forEach(x=>q.push({t:'intro',it:x}));
+  if(sel.length>=4)q.push({t:'match',items:[...sel.filter(x=>x.k==='w'),...sel.filter(x=>x.k==='p')].slice(0,5)});
+  q=q.concat(shuffle(sel).map(x=>mkEx(x,'mix')))}
+ else if(mode==='match'){const all=[...shuffle(pool.filter(x=>x.k==='w')),...shuffle(pool.filter(x=>x.k==='p'))].slice(0,20);for(let k=0;k<all.length;k+=5){const ch=all.slice(k,k+5);if(ch.length>=3)q.push({t:'match',items:ch})}}
  else if(mode==='review')q=shuffle(pool.slice(0,12)).map(x=>mkEx(x,'mix'));
- else q=shuffle(shuffle(pool).sort((a,b)=>box(a.id)-box(b.id)).slice(0,10)).map(x=>mkEx(x,mode));
- LS={q,i:0,ok:0,n:0,xp0:P.xp,title,back,mode,src,res:new Map(),done:false};go('lesson')}
+ else q=shuffle(shuffle(pool).sort((a,b)=>box(a.id)-box(b.id)).slice(0,mode==='speak'?8:10)).map(x=>mkEx(x,mode));
+ if(!q.length){toast('Servono almeno 3 elementi per questo gioco');return}
+ LS={q,i:0,ok:0,n:0,xp0:P.xp,title,back,mode,src,res:new Map(),done:false,t0:Date.now()};go('lesson')}
 function opts(e){if(e.opts)return e.opts;const it=e.it,f=e.t==='t2i'?'it':P.lang,same=x=>x.id!==it.id&&x.k===it.k;
  const seen=new Set([norm(first(it[f]))]),out=[];
  for(const x of [...shuffle(UN[it.u].items.filter(same)),...shuffle(ALL.filter(y=>same(y)&&UN[y.u].l===UN[it.u].l)),...shuffle(ALL.filter(same))]){const n=norm(first(x[f]));if(seen.has(n))continue;seen.add(n);out.push(x);if(out.length===3)break}
@@ -1229,32 +1381,72 @@ const bigPlay=(t,l)=>`<button class="bigp" data-a="say" data-l="${l}" data-t="${
 function buildH(e){const L=P.lang;
  if(!e.tk){const o=toks(e.it[L]);let s=o;for(let k=0;k<6&&s.join(' ')===o.join(' ');k++)s=shuffle(o);e.tk=s;e.sel=[]}
  return `<div class="build"><div class="slot" id="slot">${e.sel.length?e.sel.map((ti,k)=>`<button class="tok" data-a="untok" data-k="${k}" lang="${L}">${esc(e.tk[ti])}</button>`).join(''):'<span class="ph">Tocca le parole nell\'ordine giusto</span>'}</div><div class="bank">${e.tk.map((w,ti)=>{const u=e.sel.includes(ti);return `<button class="tok${u?' used':''}" data-a="tok" data-ti="${ti}" lang="${L}"${u?' disabled':''}>${esc(w)}</button>`}).join('')}</div></div>`}
+function matchH(e){const L=P.lang;if(!e.lc){e.lc=shuffle(e.items);e.rc=shuffle(e.items);e.ok=new Set();e.sel=null;e.err=0}
+ const b=(x,s)=>{const d=e.ok.has(x.id),on=e.sel&&e.sel.s===s&&e.sel.id===x.id;return `<button class="mt${d?' done':''}${on?' sel':''}" data-a="mt" data-s="${s}" data-id="${esc(x.id)}"${d?' disabled':''}${s==='l'?` lang="${L}"`:''}>${esc(s==='l'?first(x[L]):x.it)}</button>`};
+ return `<div class="match" id="match"><div class="col">${e.lc.map(x=>b(x,'l')).join('')}</div><div class="col">${e.rc.map(x=>b(x,'r')).join('')}</div></div>`}
+function matchDone(e){LS.done=true;if(!e.retry){LS.n++;if(!e.err)LS.ok++}e.items.forEach(x=>{if(!LS.res.has(x.id))LS.res.set(x.id,'match')});addXP(e.items.length*2);save();
+ const fb=$('#fb');fb.className='fb '+(e.err?'near':'ok');
+ fb.innerHTML=`<div class="fbt" role="status"><b>${e.err?'Fatto!':'Perfetto!'}</b><span>${e.err?e.err+(e.err===1?' errore':' errori'):'Nessun errore'}</span></div><button class="btn pri wide" data-a="next" id="nextb">Continua</button>`;
+ stats();if(matchMedia('(pointer:fine)').matches)$('#nextb').focus({preventScroll:true})}
+const PUN=/[.,!?¿¡;:«»"“”„…]/g;
+function gapPrep(e){if(e.g)return;const L=P.lang,tk=toks(e.it[L]),lo=w=>w.toLowerCase();
+ let cand=tk.map((w,i)=>({w,i})).filter(o=>o.i>0&&o.w.length>2&&!ARTS.has(lo(o.w)));if(!cand.length)cand=tk.map((w,i)=>({w,i}));
+ const g=pick(cand.sort((a,b)=>b.w.length-a.w.length).slice(0,3));e.g=g;
+ const up=c=>c!==c.toLowerCase(),U0=up(g.w[0]);
+ let pool=[...new Set(ALL.filter(x=>x.k==='p'&&x.id!==e.it.id&&UN[x.u].l===UN[e.it.u].l).flatMap(x=>toks(x[L])))].filter(t=>t.length>2&&!ARTS.has(lo(t))&&!tk.some(k=>lo(k)===lo(t)));
+ const same=pool.filter(t=>up(t[0])===U0);if(same.length>=3)pool=same;
+ e.go=shuffle([g.w,...shuffle(shuffle(pool).sort((a,b)=>Math.abs(a.length-g.w.length)-Math.abs(b.length-g.w.length)).slice(0,8)).slice(0,3)])}
+function gapH(e){gapPrep(e);const L=P.lang;let k=-1;
+ const s=clean(e.it[L]).split(' ').map(ch=>{const st=ch.replace(PUN,'');if(!st)return esc(ch);k++;if(k!==e.g.i)return esc(ch);const a=ch.indexOf(st);return esc(ch.slice(0,a))+`<u>${e.fill?esc(st):'\u00a0'}</u>`+esc(ch.slice(a+st.length))}).join(' ');
+ return `<p class="gap" id="gap" lang="${L}">${s}</p>`}
+function micStart(){const e=LS&&LS.q[LS.i];if(!e||LS.done)return;
+ if(!SR){toast('Il riconoscimento vocale non è disponibile in questo browser');return}
+ if(REC){try{REC.stop()}catch(x){}return}
+ if(SY)SY.cancel();
+ const r=new SR(),st=$('#mics'),btn=$('.mic');REC=r;let got=false;
+ r.lang=LANG[P.lang].loc;r.interimResults=false;r.maxAlternatives=4;r.continuous=false;
+ btn.classList.add('on');st.textContent='Ti ascolto… parla ora';
+ r.onresult=ev=>{got=true;speakRes(e,[...ev.results[0]].map(a=>a.transcript))};
+ r.onerror=ev=>{got=true;st.textContent={'not-allowed':'Microfono non autorizzato: consenti l\'accesso al microfono e riprova.','service-not-allowed':'Il riconoscimento vocale non è disponibile qui.','no-speech':'Non ho sentito niente: tocca e riprova.','network':'Su questo dispositivo il riconoscimento vocale richiede internet.','audio-capture':'Non trovo il microfono.'}[ev.error]||'Non sono riuscito ad ascoltare: riprova.'};
+ r.onend=()=>{if(REC===r)REC=null;const b=$('.mic');if(b)b.classList.remove('on');if(!got&&$('#mics'))$('#mics').textContent='Non ho sentito niente: tocca e riprova.'};
+ try{r.start()}catch(x){REC=null;btn.classList.remove('on');st.textContent='Non riesco ad avviare il microfono.'}}
+function speakRes(e,list){if(LS.q[LS.i]!==e||LS.done)return;const L=P.lang,tw=toks(e.it[L]).flatMap(w=>w.split('-')).filter(Boolean),tn=tw.map(w=>deacc(norm(w)));
+ let best=null;for(const tr of list){const pool=deacc(norm(tr)).split(' ').filter(Boolean);const m=tn.map(w=>{const k=pool.findIndex(h=>h===w||(w.length>4&&lev(h,w)<=1));if(k<0)return false;pool.splice(k,1);return true});const sc=m.filter(Boolean).length/tn.length;if(!best||sc>best.sc)best={sc,m,tr}}
+ if(!e.best||best.sc>e.best.sc)e.best=best;
+ const pct=Math.round(best.sc*100),res=best.sc>=.8?'ok':best.sc>=.5?'near':'no';
+ $('#heard').innerHTML=`<p class="m">Ho capito: «${esc(best.tr)}»</p><p>${tw.map((w,i)=>`<span class="w ${best.m[i]?'y':'n'}" lang="${L}">${esc(w)}</span>`).join('')}</p><p class="score">${pct}%</p>`;
+ if(res==='ok'){answer('ok','Pronuncia riconosciuta al '+pct+'%.');return}
+ $('#mics').textContent='Le parole in rosso non le ho capite: tocca il microfono e riprova.';
+ $('#fb').innerHTML='<button class="btn pri wide" data-a="sconf">Vai avanti</button><button class="btn link" data-a="sskip">Salta</button>'}
 function vLesson(){if(!LS){go('home');return}const e=LS.q[LS.i];if(!e){vEnd();return}
- const L=P.lang,it=e.it,tot=LS.q.length,T=esc(show(it[L]));let b='';
+ const L=P.lang,it=e.it||e.items[0],tot=LS.q.length,T=esc(show(it[L]));let b='';
  if(e.t==='intro'){introduce(it);b=`<p class="q">${it.k==='w'?'Nuova parola':'Nuova frase'}</p><div class="intro"><p class="prompt" lang="${L}">${T}</p><p class="itx">${esc(it.it)}</p><div class="spkrow">${spk(it[L],L)}</div></div>`}
  else if(e.t==='t2i')b=`<p class="q">Cosa significa?</p><div class="prompt"><span lang="${L}">${T}</span>${spk(it[L],L)}</div>${optsH(e,'it')}`;
  else if(e.t==='i2t')b=`<p class="q">Come si dice in ${ln()}?</p><p class="prompt">${esc(it.it)}</p>${optsH(e,L)}`;
  else if(e.t==='lmc')b=`<p class="q">Ascolta e scegli che cosa hai sentito</p><div class="play">${bigPlay(it[L],L)}</div>${optsH(e,L)}`;
  else if(e.t==='write')b=`<p class="q">Traduci in ${ln()}</p><p class="prompt">${esc(it.it)}</p>${inpH()}`;
  else if(e.t==='dett')b=`<p class="q">Ascolta e scrivi che cosa senti</p><div class="play">${bigPlay(it[L],L)}</div>${inpH()}`;
+ else if(e.t==='match')b=`<p class="q">Abbina ogni parola alla sua traduzione</p>${matchH(e)}`;
+ else if(e.t==='gap')b=`<p class="q">Completa la frase</p>${gapH(e)}<p class="itx">${esc(it.it)}</p><div class="opts">${e.go.map((w,i)=>`<button class="opt" data-a="gpick" data-i="${i}" lang="${L}"><kbd>${i+1}</kbd><span>${esc(w)}</span></button>`).join('')}</div>`;
+ else if(e.t==='speak')b=`<p class="q">Leggi ad alta voce</p><div class="prompt"><span lang="${L}">${T}</span>${spk(it[L],L)}</div><p class="itx">${esc(it.it)}</p><div class="play" style="margin-top:22px"><button class="mic" data-a="mic" aria-label="Tocca e parla">${IC.mic}</button><span class="m" id="mics">Ascolta il modello, poi tocca il microfono e ripeti</span></div><div id="heard"></div>`;
  else b=`<p class="q">Componi la frase in ${ln()}</p><p class="prompt sm">${esc(it.it)}</p>${buildH(e)}`;
  const typed=['write','dett','build'].includes(e.t);
  main.innerHTML=`<section class="lesson"><div class="lbar"><button class="x" data-a="quit" aria-label="Esci dalla lezione">${IC.x}</button><span class="bar"><i style="width:${Math.round(LS.i/tot*100)}%"></i></span><span class="cnt">${LS.i+1} / ${tot}</span></div>
- <div id="ex">${b}</div><div class="fb" id="fb">${e.t==='intro'?'<button class="btn pri wide" data-a="next" id="nextb">Continua</button>':typed?'<button class="btn pri wide" data-a="check">Controlla</button><button class="btn link" data-a="skip">Non lo so</button>':''}</div></section>`;
- if(e.t==='lmc'||e.t==='dett'||(P.set.auto&&(e.t==='intro'||e.t==='t2i')))say(it[L],L);
+ <div id="ex">${b}</div><div class="fb" id="fb">${e.t==='intro'?'<button class="btn pri wide" data-a="next" id="nextb">Continua</button>':e.t==='speak'?'<button class="btn link" data-a="sskip">Salta</button>':typed?'<button class="btn pri wide" data-a="check">Controlla</button><button class="btn link" data-a="skip">Non lo so</button>':''}</div></section>`;
+ if(e.t==='lmc'||e.t==='dett'||(P.set.auto&&['intro','t2i','speak'].includes(e.t)))say(it[L],L);
  const a=$('#ans');if(a&&matchMedia('(pointer:fine)').matches)a.focus()}
 function answer(res,info){const e=LS.q[LS.i];if(LS.done||!e)return;LS.done=true;const it=e.it,L=P.lang;
- if(!e.retry){LS.n++;if(res!=='no')LS.ok++;grade(it,res);LS.res.set(it.id,res);if(res==='no')LS.q.push({t:e.t==='build'||e.t==='dett'||e.t==='write'?e.t:'i2t',it,retry:true})}
- $$('#ex input,#ex .tok,#ex .chars button').forEach(x=>x.disabled=true);
+ if(!e.retry){LS.n++;if(res!=='no')LS.ok++;grade(it,res);LS.res.set(it.id,res);if(res==='no'&&e.t!=='speak')LS.q.push({t:['build','dett','write','gap'].includes(e.t)?e.t:'i2t',it,retry:true})}
+ $$('#ex input,#ex .tok,#ex .chars button,#ex .mic').forEach(x=>x.disabled=true);
  const fb=$('#fb'),msg=res==='ok'?pick(['Esatto!','Perfetto!','Ottimo!','Giusto!']):res==='near'?'Quasi giusto':'Non proprio';
  fb.className='fb '+res;
  fb.innerHTML=`<div class="fbt" role="status"><b>${msg}</b>${info?`<span>${esc(info)}</span>`:''}</div><div class="fba"><div><div class="tg" lang="${L}">${esc(show(it[L]))}</div><div class="it">${esc(it.it)}</div></div><div class="ra">${spk(it[L],L)}</div></div><button class="btn pri wide" data-a="next" id="nextb">Continua</button>`;
  if(P.set.auto&&(res!=='ok'||!['t2i','lmc'].includes(e.t)))say(it[L],L);
  stats();if(matchMedia('(pointer:fine)').matches)$('#nextb').focus({preventScroll:true})}
-function vEnd(){const L=P.lang,xp=P.xp-LS.xp0,acc=LS.n?Math.round(LS.ok/LS.n*100):100,items=[...new Set(LS.q.map(e=>e.it))];
+function vEnd(){const L=P.lang,xp=P.xp-LS.xp0,acc=LS.n?Math.round(LS.ok/LS.n*100):100,items=[...new Set(LS.q.flatMap(e=>e.it?[e.it]:e.items))],secs=Math.round((Date.now()-LS.t0)/1000);
  main.innerHTML=`<section class="lesson end"><h1>Lezione completata</h1><p class="lead">${esc(LS.title)} · ${LANG[L].n}</p>
- <div class="kpis"><div><b>${acc}%</b><span>risposte corrette</span></div><div><b>+${xp}</b><span>punti esperienza</span></div><div><b>${streak()}</b><span>${streak()===1?'giorno':'giorni'} di fila</span></div></div>
- <div class="list">${items.map(x=>{const r=LS.res.get(x.id)||'new';return `<div class="row"><div><div class="tg" lang="${L}">${esc(show(x[L]))}</div><div class="it">${esc(x.it)}</div></div><div class="ra"><span class="res ${r}">${{ok:'Giusta',near:'Quasi',no:'Da rivedere',new:'Nuova'}[r]}</span>${spk(x[L],L)}</div></div>`}).join('')}</div>
+ <div class="kpis"><div><b>${acc}%</b><span>risposte corrette</span></div><div><b>+${xp}</b><span>punti esperienza</span></div>${LS.mode==='match'?`<div><b>${Math.floor(secs/60)}:${String(secs%60).padStart(2,'0')}</b><span>tempo impiegato</span></div>`:`<div><b>${streak()}</b><span>${streak()===1?'giorno':'giorni'} di fila</span></div>`}</div>
+ <div class="list">${items.map(x=>{const r=LS.res.get(x.id)||'new';return `<div class="row"><div><div class="tg" lang="${L}">${esc(show(x[L]))}</div><div class="it">${esc(x.it)}</div></div><div class="ra"><span class="res ${r}">${{ok:'Giusta',near:'Quasi',no:'Da rivedere',new:'Nuova',match:'Abbinata'}[r]}</span>${spk(x[L],L)}</div></div>`}).join('')}</div>
  <div class="acts"><button class="btn pri" data-a="again">Un'altra lezione</button><button class="btn sec" data-a="leave">${LS.back==='unit'?'Torna all\'unità':'Torna al percorso'}</button></div></section>`}
 
 /* schede */
@@ -1292,6 +1484,8 @@ function vSet(){getV();const vo=l=>{const vs=vl(l),c=voice(l);return vs.length?v
  ${['en','fr','de','it'].map(l=>`<div class="field"><label for="v-${l}">${l==='it'?'Italiano, per le traduzioni':LANG[l].n}</label><div class="fr"><select id="v-${l}" data-l="${l}"${vl(l).length?'':' disabled'}>${vo(l)}</select><button class="btn sec" data-a="say" data-l="${l}" data-t="${esc(SAMPLE[l])}">Prova</button></div></div>`).join('')}
  <div class="field"><label for="rate">Velocità della voce: <b id="rv">${P.set.rate.toFixed(2)}×</b></label><input type="range" id="rate" min="0.5" max="1.3" step="0.05" value="${P.set.rate}"></div>
  <label class="chk"><input type="checkbox" id="auto"${P.set.auto?' checked':''}> Pronuncia automatica di parole e risposte</label>
+ <label class="chk"><input type="checkbox" id="spkx"${P.set.spk?' checked':''}${SR?'':' disabled'}> Esercizi di pronuncia col microfono anche dentro le lezioni</label>
+ <p class="m">${SR?'Il riconoscimento della tua voce è fornito dal browser e su molti dispositivi richiede la connessione a internet.':'Questo browser non offre il riconoscimento vocale: gli esercizi «Parla» non sono disponibili.'}</p>
  <details class="help"><summary>Come installare le voci offline</summary><ul>
  <li><b>Android</b>: Impostazioni → cerca «Sintesi vocale» → motore di Google → icona delle impostazioni → Installa dati vocali, poi scarica inglese, francese e tedesco.</li>
  <li><b>iPhone e iPad</b>: Impostazioni → Accessibilità → Contenuto letto ad alta voce → Voci; scarica una voce per ogni lingua. Le voci «Avanzate» sono le più naturali.</li>
@@ -1304,6 +1498,34 @@ function vSet(){getV();const vo=l=>{const vs=vl(l),c=voice(l);return vs.length?v
  <p class="m">I progressi sono salvati in questo browser, sul tuo dispositivo. Per spostarli altrove copia il backup e incollalo nell'altra installazione.</p>
  <div class="acts"><button class="btn sec" data-a="bk">Copia backup</button><button class="btn sec" data-a="imp">Importa backup</button><button class="btn danger" data-a="reset" id="rst">Azzera i progressi</button></div><div id="bkbox"></div></section>`}
 
+/* dialoghi */
+function vDlg(){const L=P.lang;
+ main.innerHTML=`<section class="wrap sec"><h1>Dialoghi</h1><p class="lead">Conversazioni di tutti i giorni in ${ln()}. L'interlocutore parla, tu scegli la risposta giusta; con «Ascolta» senti tutto il dialogo di seguito.</p>
+ ${LVK.map(l=>{const ds=DL.filter(d=>d.l===l);return ds.length?`<div class="lvl"><div class="lvh"><b>${l}</b><span>${LV[l]}</span></div><div class="units">${ds.map(d=>{const s=P.dg[L+'|'+d.id];return `<button class="uc" data-a="dopen" data-d="${d.i}"><span class="t">${esc(d.t)}</span><span class="m">${d.lines.length} battute · ${s==null?'da provare':'migliore: '+s+'%'}</span><span class="bar"><i style="width:${s||0}%"></i></span></button>`}).join('')}</div></div>`:''}).join('')}</section>`}
+function startChat(i,mode){stopAll();stopRec();CH={d:DL[i],n:0,mode,ok:0,tot:0,miss:false,tr:CH?CH.tr:false,run:{},opts:null,wait:true};S.v='chat';render();window.scrollTo(0,0);chatStep()}
+const bub=x=>{const L=P.lang,b=x.w==='B';return `<div class="bub ${b?'b':'a'}"><span class="who">${b?'Tu':'Interlocutore'}</span><span class="tg" lang="${L}">${esc(x[L])}</span>${CH.tr?`<span class="it">${esc(x.it)}</span>`:''}<button class="bs" data-a="say" data-l="${L}"${b?' data-v="2"':''} data-t="${esc(x[L])}" aria-label="Ascolta">${IC.spk}</button></div>`};
+function repH(){const d=CH.d,L=P.lang;
+ if(CH.n>=d.lines.length){const pct=CH.tot?Math.round(CH.ok/CH.tot*100):100;
+  return `<div class="fb ok"><div class="fbt" role="status"><b>Dialogo completato</b><span>${CH.mode==='quiz'?`Risposte giuste al primo tentativo: ${CH.ok} su ${CH.tot} (${pct}%)`:'Ora prova a rispondere tu.'}</span></div><div class="acts" style="margin-top:0">${CH.mode==='play'?'<button class="btn pri" data-a="cmode" data-m="quiz">Rispondi tu</button>':'<button class="btn pri" data-a="cagain">Ripeti</button>'}${d.i<DL.length-1?`<button class="btn sec" data-a="dopen" data-d="${d.i+1}">Dialogo successivo</button>`:''}<button class="btn sec" data-a="nav" data-v="dlg">Tutti i dialoghi</button></div></div>`}
+ if(CH.mode==='quiz'&&!CH.wait&&CH.opts)return `<p class="q" style="margin-top:18px">Tocca a te: scegli la risposta</p><div class="opts" style="margin-top:0">${CH.opts.map((o,i)=>`<button class="opt" data-a="copt" data-i="${i}" lang="${L}"><kbd>${i+1}</kbd><span>${esc(o[L])}${CH.tr?`<br><small class="it">${esc(o.it)}</small>`:''}</span></button>`).join('')}</div>`;
+ return ''}
+function vChat(){if(!CH){go('dlg');return}const d=CH.d;
+ main.innerHTML=`<section class="lesson"><div class="lbar"><button class="x" data-a="cquit" aria-label="Chiudi il dialogo">${IC.x}</button><span class="bar"><i id="cbar" style="width:${Math.round(CH.n/d.lines.length*100)}%"></i></span><span class="cnt">${d.l}</span></div>
+ <h1 style="font-size:clamp(26px,4vw,36px)">${esc(d.t)}</h1>
+ <div class="seg"><button data-a="cmode" data-m="quiz" aria-pressed="${CH.mode==='quiz'}">Rispondi tu</button><button data-a="cmode" data-m="play" aria-pressed="${CH.mode==='play'}">Ascolta</button><label class="chk"><input type="checkbox" id="ctr"${CH.tr?' checked':''}> traduzione</label></div>
+ <div class="chat" id="chat">${d.lines.slice(0,CH.n).map(bub).join('')}</div><div id="rep">${repH()}</div></section>`}
+function chatOpts(x){const L=P.lang,bs=ds=>ds.flatMap(d=>d.lines.filter(y=>y.w==='B')),out=[];
+ for(const y of [...shuffle(bs(DL.filter(d=>d!==CH.d&&d.l===CH.d.l))),...shuffle(bs(DL.filter(d=>d!==CH.d)))]){if(y[L]!==x[L]&&!out.some(z=>z[L]===y[L]))out.push(y);if(out.length===2)break}
+ return shuffle([x,...out])}
+function chatAdd(x,then){CH.n++;const c=$('#chat');if(c){c.insertAdjacentHTML('beforeend',bub(x));c.lastElementChild.scrollIntoView({block:'nearest'})}const br=$('#cbar');if(br)br.style.width=Math.round(CH.n/CH.d.lines.length*100)+'%';
+ const run=CH.run={},L=P.lang;let fired=false;const go2=()=>{if(fired)return;fired=true;setTimeout(()=>{if(CH&&CH.run===run&&S.v==='chat')then()},450)};
+ say(x[L],L,false,go2,x.w==='B'?voice2(L):null);setTimeout(go2,3000+x[L].length*140)}
+function chatStep(){if(!CH)return;const d=CH.d;
+ if(CH.n>=d.lines.length){if(CH.mode==='quiz'&&CH.tot){const k=P.lang+'|'+d.id,pct=Math.round(CH.ok/CH.tot*100);P.dg[k]=Math.max(P.dg[k]||0,pct);save()}$('#rep').innerHTML=repH();const f=$('#rep .fb');if(f)f.scrollIntoView({block:'nearest'});return}
+ const x=d.lines[CH.n];
+ if(CH.mode==='quiz'&&x.w==='B'){CH.opts=chatOpts(x);CH.miss=false;CH.wait=false;$('#rep').innerHTML=repH();const o=$('#rep .opts');if(o)o.scrollIntoView({block:'nearest'});return}
+ CH.wait=true;$('#rep').innerHTML='';chatAdd(x,chatStep)}
+
 /* azioni */
 const A={
  nav:d=>go(d.v),
@@ -1311,7 +1533,7 @@ const A={
  unit:d=>go('unit',{u:+d.u}),
  lesson:d=>{const u=UN[+d.u];S.u=u.i;startLesson(u.items,d.m||'mix',u.t,'unit')},
  cards:d=>startCards(+d.u),
- say:d=>say(d.t,d.l,!!d.s),
+ say:d=>say(d.t,d.l,!!d.s,null,d.v==='2'?voice2(d.l):null),
  playall:()=>{if(PA)stopAll();else playAll(UN[S.u].items,P.set.tr)},
  review:()=>{const d=dueList();if(d.length)startLesson(d,'review','Ripasso','home');else{toast('Niente da ripassare per oggi');if(S.v!=='review')go('review')}},
  hard:()=>{const s=ALL.filter(x=>rec(x.id)).sort((a,b)=>box(a.id)-box(b.id)||rec(a.id)[2]-rec(b.id)[2]).slice(0,12);startLesson(s,'review','Parole più difficili','home')},
@@ -1322,7 +1544,7 @@ const A={
   if(e.t==='build'){if(!e.sel.length)return;const a=e.sel.map(i=>e.tk[i]).join(' '),b=toks(e.it[L]).join(' ');answer(norm(a)===norm(b)?'ok':'no',norm(a)===norm(b)?'':'Ordine delle parole sbagliato.');return}
   const a=$('#ans');if(!a.value.trim()){a.focus();return}const[r,info]=judge(a.value,e.it[L]);a.blur();answer(r,info)},
  skip:()=>{if(LS&&!LS.done)answer('no')},
- next:()=>{if(!LS)return;LS.i++;LS.done=false;render();window.scrollTo(0,0)},
+ next:()=>{if(!LS)return;stopRec();LS.i++;LS.done=false;render();window.scrollTo(0,0)},
  quit:()=>{const b=LS&&LS.back==='unit';LS=null;go(b?'unit':'home')},
  again:()=>{if(LS.mode==='review'){A.review();return}startLesson(LS.src,LS.mode,LS.title,LS.back)},
  leave:()=>{const b=LS&&LS.back==='unit';LS=null;go(b?'unit':'home')},
@@ -1336,6 +1558,25 @@ const A={
  shuf:()=>{CS.items=shuffle(CS.items);CS.i=0;CS.flip=false;render();toast('Schede mescolate')},
  leave2:()=>go('unit',{u:CS.u}),
  glv:d=>{S.g=d.l;render()},
+ mt:(d)=>{if(!LS||LS.done)return;const e=LS.q[LS.i],L=P.lang,it=BY.get(d.id);if(!e||!e.items||e.ok.has(d.id))return;
+  const redraw=()=>{$('#match').outerHTML=matchH(e)};
+  if(!e.sel||e.sel.s===d.s){e.sel={s:d.s,id:d.id};if(d.s==='l')say(it[L],L);redraw();return}
+  if(e.sel.id===d.id){e.ok.add(d.id);e.sel=null;redraw();say(it[L],L);if(e.ok.size===e.items.length)matchDone(e);return}
+  const prev=e.sel;e.err++;e.sel=null;redraw();
+  [prev,{s:d.s,id:d.id}].forEach(o=>{const b=document.querySelector(`.mt[data-s="${o.s}"][data-id="${CSS.escape(o.id)}"]`);if(b)b.classList.add('bad')})},
+ gpick:d=>{if(!LS||LS.done)return;const e=LS.q[LS.i],w=e.go[+d.i],ok=w===e.g.w;
+  $$('.opt').forEach((b,k)=>{b.disabled=true;if(e.go[k]===e.g.w)b.classList.add('ok');else if(k===+d.i)b.classList.add('no')});
+  e.fill=true;$('#gap').outerHTML=gapH(e);answer(ok?'ok':'no')},
+ mic:()=>micStart(),
+ sconf:()=>{const e=LS&&LS.q[LS.i];if(!e||LS.done)return;stopRec();const sc=e.best?e.best.sc:0;answer(sc>=.5?'near':'no','Pronuncia riconosciuta al '+Math.round(sc*100)+'%.')},
+ sskip:()=>{stopRec();A.next()},
+ dopen:d=>startChat(+d.d,'quiz'),
+ cmode:d=>startChat(CH.d.i,d.m),
+ cagain:()=>startChat(CH.d.i,'quiz'),
+ cquit:()=>{CH.run={};go('dlg')},
+ copt:(d,el)=>{if(!CH||CH.wait)return;const x=CH.d.lines[CH.n],o=CH.opts[+d.i];if(!o)return;
+  if(o===x){CH.tot++;if(!CH.miss)CH.ok++;addXP(CH.miss?2:5);save();stats();CH.wait=true;CH.opts=null;$('#rep').innerHTML='';chatAdd(x,chatStep)}
+  else{CH.miss=true;el.classList.add('no');el.disabled=true;toast('Non è la risposta giusta: '+o.it)}},
  bk:()=>{const j=JSON.stringify(P);$('#bkbox').innerHTML='<p class="m">Il tuo backup: copialo e conservalo, oppure incollalo in un\'altra installazione.</p><textarea id="bkt" readonly></textarea>';$('#bkt').value=j;$('#bkt').select();
   try{navigator.clipboard.writeText(j).then(()=>toast('Backup copiato negli appunti'),()=>toast('Seleziona il testo e copialo'))}catch(e){toast('Seleziona il testo e copialo')}},
  imp:()=>{$('#bkbox').innerHTML='<p class="m">Incolla qui il backup: sostituirà i progressi attuali.</p><textarea id="imt" aria-label="Backup da importare"></textarea><div class="acts"><button class="btn pri" data-a="impgo">Carica il backup</button></div>'},
@@ -1348,11 +1589,12 @@ document.addEventListener('mousedown',e=>{if(e.target.closest('[data-a=ch]'))e.p
 document.addEventListener('input',e=>{const t=e.target;if(t.id==='q'){S.q=t.value;dres()}else if(t.id==='rate'){P.set.rate=+t.value;$('#rv').textContent=P.set.rate.toFixed(2)+'×';save()}});
 document.addEventListener('change',e=>{const t=e.target;
  if(t.id&&t.id.startsWith('v-')){P.set.voice[t.dataset.l]=t.value;save();say(SAMPLE[t.dataset.l],t.dataset.l)}
- else if(t.id==='auto'){P.set.auto=t.checked;save()}else if(t.id==='tr'){P.set.tr=t.checked;save()}else if(t.id==='goal'){P.set.goal=+t.value;save()}});
+ else if(t.id==='auto'){P.set.auto=t.checked;save()}else if(t.id==='spkx'){P.set.spk=t.checked;save()}else if(t.id==='ctr'&&CH){CH.tr=t.checked;vChat()}else if(t.id==='tr'){P.set.tr=t.checked;save()}else if(t.id==='goal'){P.set.goal=+t.value;save()}});
 document.addEventListener('keydown',e=>{const tag=e.target.tagName;
  if(S.v==='lesson'&&LS){const ex=LS.q[LS.i];if(!ex)return;
   if(e.key==='Enter'&&!(tag==='BUTTON'&&e.target.dataset.a&&!['next','check'].includes(e.target.dataset.a))){e.preventDefault();if(LS.done||ex.t==='intro')A.next();else if(['write','dett','build'].includes(ex.t))A.check();return}
-  if(!LS.done&&/^[1-4]$/.test(e.key)&&tag!=='INPUT'&&$('.opt'))A.pick({i:+e.key-1});return}
+  if(!LS.done&&/^[1-4]$/.test(e.key)&&tag!=='INPUT'){const o=$$('.opt')[+e.key-1];if(o&&!o.disabled)o.click()}return}
+ if(S.v==='chat'&&/^[1-3]$/.test(e.key)){const o=$$('.opt')[+e.key-1];if(o&&!o.disabled)o.click();return}
  if(S.v==='cards'&&CS&&!/INPUT|SELECT|TEXTAREA/.test(tag)){
   if(e.key===' '||(e.key==='Enter'&&e.target.classList.contains('fc'))){e.preventDefault();A.flip()}
   else if(e.key==='ArrowRight')A.cnext();else if(e.key==='ArrowLeft')A.cprev();
